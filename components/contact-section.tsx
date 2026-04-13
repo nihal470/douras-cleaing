@@ -6,10 +6,18 @@ import { Button } from '@/components/ui/button'
 export function ContactSection() {
   return (
     <section id="contact" className="relative bg-card py-16 md:py-24 overflow-hidden">
+      {/* Background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.05]"
+        style={{ backgroundImage: 'url(/images/contact-bg.jpg)' }}
+        aria-hidden="true"
+      />
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-card/80 via-card/90 to-card" aria-hidden="true" />
       {/* Background decorative elements */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {/* Large gradient circle */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/4 rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/6 rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2" />
         {/* Dot pattern */}
         <div 
           className="absolute inset-0 opacity-[0.02]"

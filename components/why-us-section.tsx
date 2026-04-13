@@ -36,13 +36,19 @@ const features = [
 export function WhyUsSection() {
   return (
     <section className="relative bg-card py-16 md:py-24 overflow-hidden">
+      {/* Background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.03]"
+        style={{ backgroundImage: 'url(/images/why-us-bg.jpg)' }}
+        aria-hidden="true"
+      />
       {/* Background decorative elements */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {/* Radial gradient center */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-gradient-to-r from-primary/3 via-primary/5 to-primary/3 rounded-full blur-[80px]" />
         {/* Cross-hatch subtle pattern */}
         <div 
-          className="absolute inset-0 opacity-[0.015]"
+          className="absolute inset-0 opacity-[0.02]"
           style={{
             backgroundImage: `repeating-linear-gradient(0deg, currentColor 0px, currentColor 1px, transparent 1px, transparent 50px), repeating-linear-gradient(90deg, currentColor 0px, currentColor 1px, transparent 1px, transparent 50px)`,
           }}

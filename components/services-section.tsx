@@ -51,6 +51,12 @@ const services = [
 export function ServicesSection() {
   return (
     <section id="services" className="relative bg-background py-16 md:py-24 overflow-hidden">
+      {/* Background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.04]"
+        style={{ backgroundImage: 'url(/images/services-bg.jpg)' }}
+        aria-hidden="true"
+      />
       {/* Background decorative elements */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {/* Subtle grid pattern */}
@@ -62,7 +68,7 @@ export function ServicesSection() {
           }}
         />
         {/* Gradient accent */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-primary/3 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-primary/5 rounded-full blur-[100px]" />
       </div>
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
