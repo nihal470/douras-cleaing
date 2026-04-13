@@ -52,8 +52,22 @@ const plans = [
 
 export function PricingSection() {
   return (
-    <section id="pricing" className="bg-muted py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="pricing" className="relative bg-muted py-16 md:py-24 overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        {/* Gradient orbs */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/4 rounded-full blur-[80px]" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-[100px]" />
+        {/* Subtle circle pattern */}
+        <div 
+          className="absolute inset-0 opacity-[0.025]"
+          style={{
+            backgroundImage: `radial-gradient(circle, currentColor 1px, transparent 1px)`,
+            backgroundSize: '40px 40px',
+          }}
+        />
+      </div>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             House Cleaning Plans

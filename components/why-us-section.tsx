@@ -35,8 +35,20 @@ const features = [
 
 export function WhyUsSection() {
   return (
-    <section className="bg-card py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative bg-card py-16 md:py-24 overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        {/* Radial gradient center */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-gradient-to-r from-primary/3 via-primary/5 to-primary/3 rounded-full blur-[80px]" />
+        {/* Cross-hatch subtle pattern */}
+        <div 
+          className="absolute inset-0 opacity-[0.015]"
+          style={{
+            backgroundImage: `repeating-linear-gradient(0deg, currentColor 0px, currentColor 1px, transparent 1px, transparent 50px), repeating-linear-gradient(90deg, currentColor 0px, currentColor 1px, transparent 1px, transparent 50px)`,
+          }}
+        />
+      </div>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Why Choose Douras?
