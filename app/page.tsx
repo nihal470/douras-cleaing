@@ -1,0 +1,31 @@
+import { Header } from '@/components/header'
+import { HeroSection } from '@/components/hero-section'
+import { StatsSection } from '@/components/stats-section'
+import { ServicesSection } from '@/components/services-section'
+import { WhyUsSection } from '@/components/why-us-section'
+import { PricingSection } from '@/components/pricing-section'
+import { TestimonialsSection } from '@/components/testimonials-section'
+import { FAQSection } from '@/components/faq-section'
+import { ContactSection } from '@/components/contact-section'
+import { Footer } from '@/components/footer'
+import { StickyBottomBar } from '@/components/sticky-bottom-bar'
+
+export default function HomePage() {
+  return (
+    <>
+      <Header />
+      <main className="pb-20 md:pb-0">
+        <HeroSection />
+        <StatsSection />
+        <ServicesSection />
+        <WhyUsSection />
+        <PricingSection />
+        <TestimonialsSection />
+        <FAQSection />
+        <ContactSection />
+      </main>
+      <Footer />
+      <StickyBottomBar />
+    </>
+  )
+}

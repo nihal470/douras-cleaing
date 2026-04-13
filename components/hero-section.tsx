@@ -1,0 +1,134 @@
+'use client'
+
+import { Phone, MessageCircle, Calendar, Clock, Shield, Star } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+
+export function HeroSection() {
+  return (
+    <section className="relative bg-card pt-20 pb-16 md:pt-28 md:pb-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+          {/* Content */}
+          <div className="text-center lg:text-left">
+            {/* Trust Badge */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary mb-6">
+              <Star className="h-4 w-4 fill-primary" />
+              <span>Trusted by 500+ Homes in Qatar</span>
+            </div>
+
+            <h1 className="text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              Professional Cleaning Services in Qatar
+            </h1>
+            
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-xl mx-auto lg:mx-0">
+              Transform your space with expert cleaning for homes, offices, and commercial spaces. Quality service, affordable prices, on time — every time.
+            </p>
+
+            {/* Trust Signals */}
+            <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <Clock className="h-5 w-5 text-primary" />
+                <span>Response in 30 mins</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Shield className="h-5 w-5 text-primary" />
+                <span>Verified Staff</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Star className="h-5 w-5 text-primary fill-primary" />
+                <span>4.9 Google Rating</span>
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <Button 
+                size="lg" 
+                className="w-full sm:w-auto gap-2 h-14 px-8 text-base font-semibold"
+                asChild
+              >
+                <a href="tel:77389302">
+                  <Phone className="h-5 w-5" />
+                  Call Now: 77389302
+                </a>
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="w-full sm:w-auto gap-2 h-14 px-8 text-base font-semibold border-2"
+                asChild
+              >
+                <a 
+                  href="https://wa.me/97477389302?text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  WhatsApp Us
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          {/* Quick Contact Form */}
+          <div className="bg-background rounded-2xl border p-6 sm:p-8 shadow-lg">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                <Calendar className="h-6 w-6 text-primary" />
+              </div>
+              <div>
+                <h2 className="text-xl font-semibold text-foreground">Book Free Consultation</h2>
+                <p className="text-sm text-muted-foreground">We&apos;ll call you within 30 minutes</p>
+              </div>
+            </div>
+
+            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <div>
+                <label htmlFor="hero-name" className="sr-only">Your Name</label>
+                <input
+                  id="hero-name"
+                  type="text"
+                  placeholder="Your Name *"
+                  required
+                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div>
+                <label htmlFor="hero-phone" className="sr-only">Phone Number</label>
+                <input
+                  id="hero-phone"
+                  type="tel"
+                  placeholder="Phone Number *"
+                  required
+                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div>
+                <label htmlFor="hero-service" className="sr-only">Service Needed</label>
+                <select
+                  id="hero-service"
+                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  defaultValue=""
+                >
+                  <option value="" disabled>Select Service *</option>
+                  <option value="house">House Cleaning</option>
+                  <option value="office">Office Cleaning</option>
+                  <option value="sofa">Sofa Cleaning</option>
+                  <option value="carpet">Carpet Cleaning</option>
+                  <option value="marble">Marble Polishing</option>
+                  <option value="manpower">Manpower Supply</option>
+                </select>
+              </div>
+              <Button type="submit" className="w-full h-14 text-base font-semibold">
+                Get Free Quote
+              </Button>
+              <p className="text-center text-xs text-muted-foreground">
+                By submitting, you agree to be contacted via phone or WhatsApp.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
