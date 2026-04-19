@@ -19,9 +19,9 @@ export async function POST(request: Request) {
     const { data, error } = await supabase
       .from("contact_requests")
       .insert({
-        name,
-        phone,
-        service: service || null,
+        customer_name: name,
+        customer_phone: phone,
+        service_type: service || null,
         message: message || null,
         source: source || "website",
         status: "new",
