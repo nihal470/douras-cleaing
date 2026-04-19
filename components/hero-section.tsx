@@ -1,48 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { Phone, MessageCircle, Calendar, Clock, Shield, Star, CheckCircle, Loader2 } from 'lucide-react'
+import { Phone, MessageCircle, Calendar, Clock, Shield, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export function HeroSection() {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [service, setService] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSuccess, setIsSuccess] = useState(false)
-  const [error, setError] = useState('')
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setError('')
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          phone,
-          service,
-          source: 'hero_form',
-        }),
-      })
-
-      if (!response.ok) {
-        throw new Error('Failed to submit')
-      }
-
-      setIsSuccess(true)
-      setName('')
-      setPhone('')
-      setService('')
-    } catch {
-      setError('Something went wrong. Please try again or call us directly.')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
 
   return (
     <section className="relative bg-card pt-20 pb-16 md:pt-28 md:pb-24 overflow-hidden">
@@ -145,80 +110,77 @@ export function HeroSection() {
               </div>
             </div>
 
-            {isSuccess ? (
-              <div className="text-center py-8">
-                <div className="flex justify-center mb-4">
-                  <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
-                    <CheckCircle className="h-8 w-8 text-primary" />
-                  </div>
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">Request Submitted!</h3>
-                <p className="text-muted-foreground mb-4">We&apos;ll call you within 30 minutes.</p>
-                <Button variant="outline" onClick={() => setIsSuccess(false)}>
-                  Submit Another Request
-                </Button>
+            <form className="space-y-4" onSubmit={(e) => {
+              e.preventDefault()
+              const serviceLabels: Record<string, string> = {
+                house: 'House Cleaning',
+                office: 'Office Cleaning', 
+                sofa: 'Sofa Cleaning',
+                carpet: 'Carpet Cleaning',
+                marble: 'Marble Polishing',
+                manpower: 'Manpower Supply'
+              }
+              const message = `Hi Douras! I'd like to get a free quote.
+
+*My Details:*
+- Name: ${name}
+- Phone: ${phone}
+- Service: ${serviceLabels[service] || service}
+
+Please contact me. Thank you!`
+              const encodedMessage = encodeURIComponent(message)
+              window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, '_blank')
+            }}>
+              <div>
+                <label htmlFor="hero-name" className="sr-only">Your Name</label>
+                <input
+                  id="hero-name"
+                  type="text"
+                  placeholder="Your Name *"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
               </div>
-            ) : (
-              <form className="space-y-4" onSubmit={handleSubmit}>
-                <div>
-                  <label htmlFor="hero-name" className="sr-only">Your Name</label>
-                  <input
-                    id="hero-name"
-                    type="text"
-                    placeholder="Your Name *"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="hero-phone" className="sr-only">Phone Number</label>
-                  <input
-                    id="hero-phone"
-                    type="tel"
-                    placeholder="Phone Number *"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="hero-service" className="sr-only">Service Needed</label>
-                  <select
-                    id="hero-service"
-                    className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                  >
-                    <option value="" disabled>Select Service *</option>
-                    <option value="house">House Cleaning</option>
-                    <option value="office">Office Cleaning</option>
-                    <option value="sofa">Sofa Cleaning</option>
-                    <option value="carpet">Carpet Cleaning</option>
-                    <option value="marble">Marble Polishing</option>
-                    <option value="manpower">Manpower Supply</option>
-                  </select>
-                </div>
-                {error && (
-                  <p className="text-sm text-destructive text-center">{error}</p>
-                )}
-                <Button type="submit" className="w-full h-14 text-base font-semibold" disabled={isSubmitting}>
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                      Submitting...
-                    </>
-                  ) : (
-                    'Get Free Quote'
-                  )}
-                </Button>
-                <p className="text-center text-xs text-muted-foreground">
-                  By submitting, you agree to be contacted via phone or WhatsApp.
-                </p>
-              </form>
-            )}
+              <div>
+                <label htmlFor="hero-phone" className="sr-only">Phone Number</label>
+                <input
+                  id="hero-phone"
+                  type="tel"
+                  placeholder="Phone Number *"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+              <div>
+                <label htmlFor="hero-service" className="sr-only">Service Needed</label>
+                <select
+                  id="hero-service"
+                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  value={service}
+                  onChange={(e) => setService(e.target.value)}
+                  required
+                >
+                  <option value="" disabled>Select Service *</option>
+                  <option value="house">House Cleaning</option>
+                  <option value="office">Office Cleaning</option>
+                  <option value="sofa">Sofa Cleaning</option>
+                  <option value="carpet">Carpet Cleaning</option>
+                  <option value="marble">Marble Polishing</option>
+                  <option value="manpower">Manpower Supply</option>
+                </select>
+              </div>
+              <Button type="submit" className="w-full h-14 text-base font-semibold gap-2">
+                <MessageCircle className="h-5 w-5" />
+                Get Free Quote
+              </Button>
+              <p className="text-center text-xs text-muted-foreground">
+                Opens WhatsApp with your details pre-filled.
+              </p>
+            </form>
           </div>
         </div>
       </div>
