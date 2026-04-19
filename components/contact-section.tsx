@@ -1,9 +1,54 @@
 'use client'
 
-import { Phone, MessageCircle, Clock, MapPin, Mail } from 'lucide-react'
+import { useState } from 'react'
+import { Phone, MessageCircle, Clock, MapPin, Mail, CheckCircle, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export function ContactSection() {
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [location, setLocation] = useState('')
+  const [service, setService] = useState('')
+  const [message, setMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setError('')
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone,
+          service,
+          message: location ? `Location: ${location}\n${message}` : message,
+          source: 'contact_form',
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to submit')
+      }
+
+      setIsSuccess(true)
+      setName('')
+      setPhone('')
+      setLocation('')
+      setService('')
+      setMessage('')
+    } catch {
+      setError('Something went wrong. Please try again or call us directly.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   return (
     <section id="contact" className="relative bg-card py-16 md:py-24 overflow-hidden">
       {/* Background image */}
@@ -40,103 +85,138 @@ export function ContactSection() {
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Contact Form */}
           <div className="rounded-xl border bg-background p-6 sm:p-8">
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-              <div>
-                <label htmlFor="contact-name" className="block text-sm font-medium text-foreground mb-2">
-                  Your Name *
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  placeholder="Enter your full name"
-                  required
-                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="contact-phone" className="block text-sm font-medium text-foreground mb-2">
-                  Phone Number *
-                </label>
-                <input
-                  id="contact-phone"
-                  type="tel"
-                  placeholder="Enter your phone number"
-                  required
-                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="contact-location" className="block text-sm font-medium text-foreground mb-2">
-                  Location
-                </label>
-                <input
-                  id="contact-location"
-                  type="text"
-                  placeholder="Your area in Qatar"
-                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="contact-service" className="block text-sm font-medium text-foreground mb-2">
-                  Service Type *
-                </label>
-                <select
-                  id="contact-service"
-                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  defaultValue=""
-                  required
-                >
-                  <option value="" disabled>Select a service</option>
-                  <option value="house">House Cleaning</option>
-                  <option value="office">Office Cleaning</option>
-                  <option value="sofa">Sofa Cleaning</option>
-                  <option value="carpet">Carpet Cleaning</option>
-                  <option value="marble">Marble Polishing</option>
-                  <option value="manpower">Manpower Supply</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-              
-              <div>
-                <label htmlFor="contact-message" className="block text-sm font-medium text-foreground mb-2">
-                  Additional Details (Optional)
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={3}
-                  placeholder="Tell us more about your requirements..."
-                  className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
-                />
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-2">
-                <Button type="submit" className="flex-1 h-12 text-base font-semibold">
-                  Submit Request
+            {isSuccess ? (
+              <div className="text-center py-12">
+                <div className="flex justify-center mb-4">
+                  <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
+                    <CheckCircle className="h-8 w-8 text-primary" />
+                  </div>
+                </div>
+                <h3 className="text-xl font-semibold text-foreground mb-2">Request Submitted!</h3>
+                <p className="text-muted-foreground mb-6">We&apos;ll call you within 30 minutes to confirm your booking.</p>
+                <Button variant="outline" onClick={() => setIsSuccess(false)}>
+                  Submit Another Request
                 </Button>
-                <Button 
-                  type="button"
-                  variant="outline" 
-                  className="flex-1 h-12 text-base font-semibold"
-                  asChild
-                >
-                  <a 
-                    href="https://wa.me/97477389302?text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
-                    target="_blank"
-                    rel="noopener noreferrer"
+              </div>
+            ) : (
+              <form className="space-y-5" onSubmit={handleSubmit}>
+                <div>
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-foreground mb-2">
+                    Your Name *
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    placeholder="Enter your full name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="contact-phone" className="block text-sm font-medium text-foreground mb-2">
+                    Phone Number *
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    placeholder="Enter your phone number"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="contact-location" className="block text-sm font-medium text-foreground mb-2">
+                    Location
+                  </label>
+                  <input
+                    id="contact-location"
+                    type="text"
+                    placeholder="Your area in Qatar"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="contact-service" className="block text-sm font-medium text-foreground mb-2">
+                    Service Type *
+                  </label>
+                  <select
+                    id="contact-service"
+                    className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    required
                   >
-                    <MessageCircle className="mr-2 h-5 w-5" />
-                    Book via WhatsApp
-                  </a>
-                </Button>
-              </div>
-              
-              <p className="text-center text-xs text-muted-foreground pt-2">
-                By submitting, you agree to be contacted via phone or WhatsApp.
-              </p>
-            </form>
+                    <option value="" disabled>Select a service</option>
+                    <option value="house">House Cleaning</option>
+                    <option value="office">Office Cleaning</option>
+                    <option value="sofa">Sofa Cleaning</option>
+                    <option value="carpet">Carpet Cleaning</option>
+                    <option value="marble">Marble Polishing</option>
+                    <option value="manpower">Manpower Supply</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label htmlFor="contact-message" className="block text-sm font-medium text-foreground mb-2">
+                    Additional Details (Optional)
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={3}
+                    placeholder="Tell us more about your requirements..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="w-full rounded-lg border border-input bg-card px-4 py-3.5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
+                  />
+                </div>
+
+                {error && (
+                  <p className="text-sm text-destructive text-center">{error}</p>
+                )}
+
+                <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                  <Button type="submit" className="flex-1 h-12 text-base font-semibold" disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Submitting...
+                      </>
+                    ) : (
+                      'Submit Request'
+                    )}
+                  </Button>
+                  <Button 
+                    type="button"
+                    variant="outline" 
+                    className="flex-1 h-12 text-base font-semibold"
+                    asChild
+                  >
+                    <a 
+                      href="https://wa.me/97477389302?text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageCircle className="mr-2 h-5 w-5" />
+                      Book via WhatsApp
+                    </a>
+                  </Button>
+                </div>
+                
+                <p className="text-center text-xs text-muted-foreground pt-2">
+                  By submitting, you agree to be contacted via phone or WhatsApp.
+                </p>
+              </form>
+            )}
           </div>
 
           {/* Contact Info + Map */}
