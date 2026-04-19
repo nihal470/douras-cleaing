@@ -18,7 +18,8 @@ import {
   MapPin,
   User,
   Sparkles,
-  Calculator
+  Calculator,
+  UserCircle
 } from "lucide-react"
 
 type BookingStep = "calculate" | "form"
@@ -29,6 +30,7 @@ export function BookingCalculator() {
   const [customWorkers, setCustomWorkers] = useState("")
   const [hours, setHours] = useState(3)
   const [serviceType, setServiceType] = useState<"without" | "with">("without")
+  const [workerGender, setWorkerGender] = useState<"male" | "female">("male")
   const [showPrice, setShowPrice] = useState(false)
   
   // Form fields
@@ -55,10 +57,11 @@ export function BookingCalculator() {
 
   const handleWhatsAppBook = () => {
     const serviceLabel = serviceType === "with" ? "With Materials" : "Without Materials"
+    const genderLabel = workerGender === "male" ? "Male" : "Female"
     const message = `Hello Douras! I'd like to book a cleaning service:
 
 *Booking Details:*
-- Workers: ${actualWorkers}
+- Workers: ${actualWorkers} (${genderLabel})
 - Hours: ${hours}
 - Service: ${serviceLabel}
 - Total Price: QR ${totalPrice}
@@ -150,6 +153,68 @@ Please confirm my booking. Thank you!`
                         min={1}
                       />
                     </div>
+                  </div>
+                </div>
+
+                {/* Worker Gender Selection */}
+                <div>
+                  <Label className="text-base font-semibold mb-3 flex items-center gap-2">
+                    <UserCircle className="h-5 w-5 text-primary" />
+                    Worker Preference
+                  </Label>
+                  <div className="grid grid-cols-2 gap-4 mt-3">
+                    <button
+                      onClick={() => {
+                        setWorkerGender("male")
+                        setShowPrice(false)
+                      }}
+                      className={`relative p-4 rounded-xl border-2 text-center transition-all ${
+                        workerGender === "male"
+                          ? "border-primary bg-primary/5 shadow-lg"
+                          : "border-border hover:border-primary/50 bg-card"
+                      }`}
+                    >
+                      {workerGender === "male" && (
+                        <div className="absolute top-2 right-2">
+                          <CheckCircle className="h-4 w-4 text-primary" />
+                        </div>
+                      )}
+                      <div className="flex flex-col items-center gap-2">
+                        <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                          <svg className="h-6 w-6 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="7" r="4" />
+                            <path d="M5.5 21v-2a7 7 0 0 1 13 0v2" />
+                          </svg>
+                        </div>
+                        <span className="font-semibold text-foreground">Male</span>
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setWorkerGender("female")
+                        setShowPrice(false)
+                      }}
+                      className={`relative p-4 rounded-xl border-2 text-center transition-all ${
+                        workerGender === "female"
+                          ? "border-primary bg-primary/5 shadow-lg"
+                          : "border-border hover:border-primary/50 bg-card"
+                      }`}
+                    >
+                      {workerGender === "female" && (
+                        <div className="absolute top-2 right-2">
+                          <CheckCircle className="h-4 w-4 text-primary" />
+                        </div>
+                      )}
+                      <div className="flex flex-col items-center gap-2">
+                        <div className="h-12 w-12 rounded-full bg-pink-100 flex items-center justify-center">
+                          <svg className="h-6 w-6 text-pink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="7" r="4" />
+                            <path d="M5.5 21v-2a7 7 0 0 1 13 0v2" />
+                          </svg>
+                        </div>
+                        <span className="font-semibold text-foreground">Female</span>
+                      </div>
+                    </button>
                   </div>
                 </div>
 
@@ -310,6 +375,10 @@ Please confirm my booking. Thank you!`
                       <span>{actualWorkers} Worker{actualWorkers > 1 ? "s" : ""}</span>
                     </div>
                     <div className="flex items-center gap-2">
+                      <UserCircle className="h-4 w-4 text-primary" />
+                      <span>{workerGender === "male" ? "Male" : "Female"}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
                       <Clock className="h-4 w-4 text-primary" />
                       <span>{hours} Hours</span>
                     </div>
@@ -321,7 +390,7 @@ Please confirm my booking. Thank you!`
                       )}
                       <span>{serviceType === "with" ? "With" : "Without"} Material</span>
                     </div>
-                    <div className="flex items-center gap-2 font-semibold text-primary">
+                    <div className="flex items-center gap-2 font-semibold text-primary col-span-2">
                       <span>Total: QR {totalPrice}</span>
                     </div>
                   </div>
