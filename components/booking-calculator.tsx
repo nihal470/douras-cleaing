@@ -38,6 +38,7 @@ export function BookingCalculator() {
   const [mobile, setMobile] = useState("")
   const [location, setLocation] = useState("")
   const [date, setDate] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const rates = {
     without: 25,
@@ -55,7 +56,37 @@ export function BookingCalculator() {
     setStep("form")
   }
 
-  const handleWhatsAppBook = () => {
+  const handleWhatsAppBook = async () => {
+    setIsSubmitting(true)
+    
+    try {
+      // Save booking to Supabase
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          customer_name: name,
+          customer_mobile: mobile,
+          customer_location: location || null,
+          preferred_date: date || null,
+          workers_count: actualWorkers,
+          worker_gender: workerGender,
+          hours: hours,
+          service_type: serviceType === "with" ? "with_material" : "without_material",
+          total_price: totalPrice,
+        }),
+      })
+
+      if (!response.ok) {
+        console.error("Failed to save booking")
+      }
+    } catch (error) {
+      console.error("Error saving booking:", error)
+    }
+
+    // Continue to WhatsApp regardless of save result
     const serviceLabel = serviceType === "with" ? "With Materials" : "Without Materials"
     const genderLabel = workerGender === "male" ? "Male" : "Female"
     const message = `Hello Douras! I'd like to book a cleaning service:
@@ -74,6 +105,8 @@ Please confirm my booking. Thank you!`
 
     const encodedMessage = encodeURIComponent(message)
     window.open(`https://wa.me/97477389302?text=${encodedMessage}`, "_blank")
+    
+    setIsSubmitting(false)
   }
 
   const workerOptions = [1, 2, 3, 4]
@@ -462,15 +495,15 @@ Please confirm my booking. Thank you!`
 
                 {/* Action Buttons */}
                 <div className="space-y-3">
-                  <Button 
-                    size="lg" 
-                    onClick={handleWhatsAppBook}
-                    disabled={!name || !mobile}
-                    className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white h-14 text-lg"
-                  >
-                    <MessageCircle className="mr-2 h-5 w-5" />
-                    Book via WhatsApp
-                  </Button>
+<Button
+  size="lg"
+  onClick={handleWhatsAppBook}
+  disabled={!name || !mobile || isSubmitting}
+  className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white h-14 text-lg"
+>
+  <MessageCircle className="mr-2 h-5 w-5" />
+  {isSubmitting ? "Saving..." : "Book via WhatsApp"}
+</Button>
                   <div className="flex items-center gap-3">
                     <div className="h-px bg-border flex-1" />
                     <span className="text-sm text-muted-foreground">or call us directly</span>
