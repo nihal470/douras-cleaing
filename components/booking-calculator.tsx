@@ -28,7 +28,7 @@ export function BookingCalculator() {
   const [step, setStep] = useState<BookingStep>("calculate")
   const [workers, setWorkers] = useState(2)
   const [customWorkers, setCustomWorkers] = useState("")
-  const [hours, setHours] = useState(3)
+  const [hours, setHours] = useState(2)
   const [serviceType, setServiceType] = useState<"without" | "with">("without")
   const [workerGender, setWorkerGender] = useState<"male" | "female">("male")
   const [showPrice, setShowPrice] = useState(false)
@@ -163,9 +163,11 @@ Please confirm my booking. Thank you!`
                           setWorkers(num)
                           setCustomWorkers("")
                           setShowPrice(false)
-                          // If 1 worker selected and hours < 4, set to 4
+                          // Set minimum hours based on worker count
                           if (num === 1 && hours < 4) {
                             setHours(4)
+                          } else if (num >= 2 && hours < 2) {
+                            setHours(2)
                           }
                         }}
                         className={`h-12 w-12 rounded-xl font-semibold text-lg transition-all ${
@@ -187,9 +189,12 @@ Please confirm my booking. Thank you!`
                           const val = e.target.value
                           setCustomWorkers(val)
                           setShowPrice(false)
-                          // If 1 worker and hours < 4, set to 4
-                          if (parseInt(val) === 1 && hours < 4) {
+                          const numWorkers = parseInt(val)
+                          // Set minimum hours based on worker count
+                          if (numWorkers === 1 && hours < 4) {
                             setHours(4)
+                          } else if (numWorkers >= 2 && hours < 2) {
+                            setHours(2)
                           }
                         }}
                         className="w-24 h-12 text-center font-semibold"
