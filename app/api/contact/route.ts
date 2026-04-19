@@ -4,7 +4,7 @@ import { NextResponse } from "next/server"
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const { name, phone, email, service, message, source } = body
+    const { name, phone, service, message, source } = body
 
     // Validate required fields
     if (!name || !phone) {
@@ -21,7 +21,6 @@ export async function POST(request: Request) {
       .insert({
         name,
         phone,
-        email: email || null,
         service: service || null,
         message: message || null,
         source: source || "website",
