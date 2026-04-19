@@ -12,14 +12,30 @@ export default async function AdminPage() {
   }
 
   // Fetch bookings
-  const { data: bookings, error } = await supabase
+  const { data: bookings, error: bookingsError } = await supabase
     .from('bookings')
     .select('*')
     .order('created_at', { ascending: false })
 
-  if (error) {
-    console.error('Error fetching bookings:', error)
+  if (bookingsError) {
+    console.error('Error fetching bookings:', bookingsError)
   }
 
-  return <AdminDashboard bookings={bookings || []} userEmail={user.email || ''} />
+  // Fetch contact requests
+  const { data: contactRequests, error: contactError } = await supabase
+    .from('contact_requests')
+    .select('*')
+    .order('created_at', { ascending: false })
+
+  if (contactError) {
+    console.error('Error fetching contact requests:', contactError)
+  }
+
+  return (
+    <AdminDashboard 
+      bookings={bookings || []} 
+      contactRequests={contactRequests || []}
+      userEmail={user.email || ''} 
+    />
+  )
 }

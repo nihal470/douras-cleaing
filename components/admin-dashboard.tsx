@@ -43,7 +43,7 @@ type Booking = {
   customer_mobile: string
   customer_location: string | null
   preferred_date: string | null
-  workers_count: number
+  workers: number
   worker_gender: string
   hours: number
   service_type: string
@@ -51,14 +51,29 @@ type Booking = {
   status: string
 }
 
+type ContactRequest = {
+  id: string
+  created_at: string
+  customer_name: string
+  customer_phone: string
+  customer_location: string | null
+  service_type: string | null
+  message: string | null
+  source: string
+  status: string
+}
+
 type AdminDashboardProps = {
   bookings: Booking[]
+  contactRequests: ContactRequest[]
   userEmail: string
 }
 
-export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDashboardProps) {
+export function AdminDashboard({ bookings: initialBookings, contactRequests: initialContactRequests, userEmail }: AdminDashboardProps) {
   const [bookings, setBookings] = useState(initialBookings)
+  const [contactRequests, setContactRequests] = useState(initialContactRequests)
   const [isLoading, setIsLoading] = useState(false)
+  const [activeTab, setActiveTab] = useState<'bookings' | 'contacts'>('contacts')
   const router = useRouter()
 
   const handleLogout = async () => {
@@ -67,7 +82,7 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
     router.push('/auth/login')
   }
 
-  const updateStatus = async (bookingId: string, newStatus: string) => {
+  const updateBookingStatus = async (bookingId: string, newStatus: string) => {
     const supabase = createClient()
     const { error } = await supabase
       .from('bookings')
@@ -81,16 +96,39 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
     }
   }
 
-  const refreshBookings = async () => {
+  const updateContactStatus = async (contactId: string, newStatus: string) => {
+    const supabase = createClient()
+    const { error } = await supabase
+      .from('contact_requests')
+      .update({ status: newStatus })
+      .eq('id', contactId)
+
+    if (!error) {
+      setContactRequests(contactRequests.map(c => 
+        c.id === contactId ? { ...c, status: newStatus } : c
+      ))
+    }
+  }
+
+  const refreshData = async () => {
     setIsLoading(true)
     const supabase = createClient()
-    const { data } = await supabase
+    
+    const { data: bookingsData } = await supabase
       .from('bookings')
       .select('*')
       .order('created_at', { ascending: false })
     
-    if (data) {
-      setBookings(data)
+    const { data: contactsData } = await supabase
+      .from('contact_requests')
+      .select('*')
+      .order('created_at', { ascending: false })
+    
+    if (bookingsData) {
+      setBookings(bookingsData)
+    }
+    if (contactsData) {
+      setContactRequests(contactsData)
     }
     setIsLoading(false)
   }
@@ -109,10 +147,11 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
   }
 
   const stats = {
-    total: bookings.length,
-    pending: bookings.filter(b => b.status === 'pending').length,
-    confirmed: bookings.filter(b => b.status === 'confirmed').length,
-    revenue: bookings.filter(b => b.status !== 'cancelled').reduce((sum, b) => sum + b.total_price, 0),
+    totalBookings: bookings.length,
+    totalContacts: contactRequests.length,
+    pendingContacts: contactRequests.filter(c => c.status === 'new').length,
+    confirmedBookings: bookings.filter(b => b.status === 'confirmed').length,
+    revenue: bookings.filter(b => b.status !== 'cancelled').reduce((sum, b) => sum + (b.total_price || 0), 0),
   }
 
   return (
@@ -134,7 +173,7 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
               <Button
                 variant="outline"
                 size="sm"
-                onClick={refreshBookings}
+                onClick={refreshData}
                 disabled={isLoading}
               >
                 <RefreshCw className={`h-4 w-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
@@ -155,34 +194,34 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                Total Bookings
+                <Phone className="h-4 w-4" />
+                Contact Requests
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold">{stats.total}</p>
+              <p className="text-3xl font-bold">{stats.totalContacts}</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                 <AlertCircle className="h-4 w-4" />
-                Pending
+                New Requests
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-yellow-600">{stats.pending}</p>
+              <p className="text-3xl font-bold text-yellow-600">{stats.pendingContacts}</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <CheckCircle className="h-4 w-4" />
-                Confirmed
+                <Calendar className="h-4 w-4" />
+                Bookings
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-green-600">{stats.confirmed}</p>
+              <p className="text-3xl font-bold text-primary">{stats.totalBookings}</p>
             </CardContent>
           </Card>
           <Card>
@@ -193,15 +232,119 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-primary">QR {stats.revenue}</p>
+              <p className="text-3xl font-bold text-green-600">QR {stats.revenue}</p>
             </CardContent>
           </Card>
         </div>
 
+        {/* Tabs */}
+        <div className="flex gap-2 mb-6">
+          <Button
+            variant={activeTab === 'contacts' ? 'default' : 'outline'}
+            onClick={() => setActiveTab('contacts')}
+          >
+            <Phone className="h-4 w-4 mr-2" />
+            Contact Requests ({contactRequests.length})
+          </Button>
+          <Button
+            variant={activeTab === 'bookings' ? 'default' : 'outline'}
+            onClick={() => setActiveTab('bookings')}
+          >
+            <Calendar className="h-4 w-4 mr-2" />
+            Calculator Bookings ({bookings.length})
+          </Button>
+        </div>
+
+        {/* Contact Requests Table */}
+        {activeTab === 'contacts' && (
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Contact Requests</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {contactRequests.length === 0 ? (
+                <div className="text-center py-12 text-muted-foreground">
+                  <Phone className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                  <p>No contact requests yet</p>
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Date</TableHead>
+                        <TableHead>Customer</TableHead>
+                        <TableHead>Service</TableHead>
+                        <TableHead>Source</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Actions</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {contactRequests.map((contact) => (
+                        <TableRow key={contact.id}>
+                          <TableCell className="whitespace-nowrap">
+                            <div className="text-sm">
+                              {new Date(contact.created_at).toLocaleDateString()}
+                            </div>
+                            <div className="text-xs text-muted-foreground">
+                              {new Date(contact.created_at).toLocaleTimeString()}
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <div className="font-medium">{contact.customer_name}</div>
+                            <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                              <Phone className="h-3 w-3" />
+                              {contact.customer_phone}
+                            </div>
+                            {contact.message && (
+                              <div className="text-xs text-muted-foreground mt-1 max-w-xs truncate">
+                                {contact.message}
+                              </div>
+                            )}
+                          </TableCell>
+                          <TableCell className="capitalize">
+                            {contact.service_type || '-'}
+                          </TableCell>
+                          <TableCell>
+                            <Badge variant="outline" className="capitalize">
+                              {contact.source.replace('_', ' ')}
+                            </Badge>
+                          </TableCell>
+                          <TableCell>
+                            {getStatusBadge(contact.status)}
+                          </TableCell>
+                          <TableCell>
+                            <Select
+                              value={contact.status}
+                              onValueChange={(value) => updateContactStatus(contact.id, value)}
+                            >
+                              <SelectTrigger className="w-32 h-8 text-xs">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="new">New</SelectItem>
+                                <SelectItem value="contacted">Contacted</SelectItem>
+                                <SelectItem value="converted">Converted</SelectItem>
+                                <SelectItem value="closed">Closed</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
         {/* Bookings Table */}
+        {activeTab === 'bookings' && (
         <Card>
           <CardHeader>
-            <CardTitle>Recent Bookings</CardTitle>
+            <CardTitle>Calculator Bookings</CardTitle>
           </CardHeader>
           <CardContent>
             {bookings.length === 0 ? (
@@ -249,7 +392,7 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
                         <TableCell>
                           <div className="flex items-center gap-1 text-sm">
                             <Users className="h-3 w-3" />
-                            {booking.workers_count} {booking.worker_gender} worker{booking.workers_count > 1 ? 's' : ''}
+                            {booking.workers} {booking.worker_gender} worker{booking.workers > 1 ? 's' : ''}
                           </div>
                           <div className="flex items-center gap-1 text-sm">
                             <Clock className="h-3 w-3" />
@@ -268,7 +411,7 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
                         <TableCell>
                           <Select
                             value={booking.status}
-                            onValueChange={(value) => updateStatus(booking.id, value)}
+                            onValueChange={(value) => updateBookingStatus(booking.id, value)}
                           >
                             <SelectTrigger className="w-32 h-8 text-xs">
                               <SelectValue />
@@ -289,6 +432,7 @@ export function AdminDashboard({ bookings: initialBookings, userEmail }: AdminDa
             )}
           </CardContent>
         </Card>
+        )}
       </main>
     </div>
   )
