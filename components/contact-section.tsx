@@ -202,7 +202,7 @@ export function ContactSection() {
                     asChild
                   >
                     <a 
-                      href="https://wa.me/97477389302?text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
+                      href="https://api.whatsapp.com/send?phone=97477389302&text=?text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -237,7 +237,7 @@ export function ContactSection() {
               </a>
               
               <a 
-                href="https://wa.me/97477389302"
+                href="https://api.whatsapp.com/send?phone=97477389302&text="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 rounded-xl border bg-background p-5 transition-all hover:border-primary hover:shadow-md"

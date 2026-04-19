@@ -122,7 +122,7 @@ export function HeroSection() {
                 asChild
               >
                 <a 
-                  href="https://wa.me/97477389302?text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
+                  href="https://api.whatsapp.com/send?phone=97477389302&text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
                   target="_blank"
                   rel="noopener noreferrer"
                 >

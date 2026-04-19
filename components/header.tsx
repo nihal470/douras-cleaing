@@ -55,7 +55,7 @@ export function Header() {
             </Button>
             <Button size="sm" asChild>
               <a 
-                href="https://wa.me/97477389302"
+                href="https://api.whatsapp.com/send?phone=97477389302&text="
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -104,7 +104,7 @@ export function Header() {
               </Button>
               <Button asChild>
                 <a 
-                  href="https://wa.me/97477389302"
+                  href="https://api.whatsapp.com/send?phone=97477389302&text="
                   target="_blank"
                   rel="noopener noreferrer"
                 >

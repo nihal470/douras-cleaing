@@ -105,7 +105,7 @@ export function BookingCalculator() {
 Please confirm my booking. Thank you!`
 
     const encodedMessage = encodeURIComponent(message)
-    window.open(`https://wa.me/97477389302?text=${encodedMessage}`, "_blank")
+    window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, "_blank")
     
     setIsSubmitting(false)
   }

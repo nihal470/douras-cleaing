@@ -49,7 +49,7 @@ export function Footer() {
                 <Phone className="h-5 w-5" />
               </a>
               <a 
-                href="https://wa.me/97477389302"
+                href="https://api.whatsapp.com/send?phone=97477389302&text="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 hover:bg-background/20 transition-colors"
@@ -123,7 +123,7 @@ export function Footer() {
                 <MessageCircle className="h-5 w-5 text-primary mt-0.5" />
                 <div>
                   <a 
-                    href="https://wa.me/97477389302"
+                    href="https://api.whatsapp.com/send?phone=97477389302&text="
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm hover:text-primary transition-colors"

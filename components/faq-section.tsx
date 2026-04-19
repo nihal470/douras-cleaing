@@ -100,7 +100,7 @@ export function FAQSection() {
             </Button>
             <Button variant="outline" asChild>
               <a 
-                href="https://wa.me/97477389302"
+                href="https://api.whatsapp.com/send?phone=97477389302&text="
                 target="_blank"
                 rel="noopener noreferrer"
               >
