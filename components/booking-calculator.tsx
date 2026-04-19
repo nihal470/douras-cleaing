@@ -46,6 +46,7 @@ export function BookingCalculator() {
   }
 
   const actualWorkers = customWorkers ? parseInt(customWorkers) || workers : workers
+  const minHours = actualWorkers === 1 ? 4 : 2
   const totalPrice = actualWorkers * hours * rates[serviceType]
 
   const handleGetPrice = () => {
@@ -162,6 +163,10 @@ Please confirm my booking. Thank you!`
                           setWorkers(num)
                           setCustomWorkers("")
                           setShowPrice(false)
+                          // If 1 worker selected and hours < 4, set to 4
+                          if (num === 1 && hours < 4) {
+                            setHours(4)
+                          }
                         }}
                         className={`h-12 w-12 rounded-xl font-semibold text-lg transition-all ${
                           workers === num && !customWorkers
@@ -179,8 +184,13 @@ Please confirm my booking. Thank you!`
                         placeholder="Custom"
                         value={customWorkers}
                         onChange={(e) => {
-                          setCustomWorkers(e.target.value)
+                          const val = e.target.value
+                          setCustomWorkers(val)
                           setShowPrice(false)
+                          // If 1 worker and hours < 4, set to 4
+                          if (parseInt(val) === 1 && hours < 4) {
+                            setHours(4)
+                          }
                         }}
                         className="w-24 h-12 text-center font-semibold"
                         min={1}
@@ -256,10 +266,12 @@ Please confirm my booking. Thank you!`
                   <Label className="text-base font-semibold mb-3 flex items-center gap-2">
                     <Clock className="h-5 w-5 text-primary" />
                     Duration (Hours)
-                    <span className="text-sm font-normal text-muted-foreground ml-2">Min. 2 hours</span>
+                    <span className="text-sm font-normal text-muted-foreground ml-2">
+                      Min. {minHours} hours{actualWorkers === 1 ? " (1 worker)" : ""}
+                    </span>
                   </Label>
                   <div className="flex flex-wrap gap-3 mt-3">
-                    {hourOptions.map((num) => (
+                    {hourOptions.filter((num) => num >= minHours).map((num) => (
                       <button
                         key={num}
                         onClick={() => {
