@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 
 const navigation = [
   { name: 'Services', href: '#services' },
+  { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
   { name: 'Car Seat Cleaning', href: '/car-seat-cleaning' },
   { name: 'Chair Cleaning', href: '/chair-cleaning' },
   { name: 'Pricing', href: '#pricing' },
