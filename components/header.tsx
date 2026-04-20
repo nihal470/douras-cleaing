@@ -10,7 +10,7 @@ const navigation = [
   { name: 'Car Seat Cleaning', href: '/car-seat-cleaning' },
   { name: 'Chair Cleaning', href: '/chair-cleaning' },
   { name: 'Pricing', href: '#pricing' },
-  { name: 'FAQ', href: '#faq' },
+  { name: 'FAQ', href: '/faq' },
   { name: 'Contact', href: '#contact' },
 ]
 
