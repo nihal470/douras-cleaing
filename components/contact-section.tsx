@@ -202,7 +202,7 @@ export function ContactSection() {
                     asChild
                   >
                     <a 
-                      href="https://api.whatsapp.com/send?phone=97477389302&text=?text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
+                      href="https://api.whatsapp.com/send?phone=9745023 2247&text=?text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -224,7 +224,7 @@ export function ContactSection() {
             {/* Contact Cards */}
             <div className="grid gap-4 sm:grid-cols-2">
               <a 
-                href="tel:77389302"
+                href="tel:5023 2247"
                 className="flex items-center gap-4 rounded-xl border bg-background p-5 transition-all hover:border-primary hover:shadow-md"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
@@ -232,12 +232,12 @@ export function ContactSection() {
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">Call Us</div>
-                  <div className="font-semibold text-foreground">77389302</div>
+                  <div className="font-semibold text-foreground">5023 2247</div>
                 </div>
               </a>
               
               <a 
-                href="https://api.whatsapp.com/send?phone=97477389302&text="
+                href="https://api.whatsapp.com/send?phone=9745023 2247&text="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 rounded-xl border bg-background p-5 transition-all hover:border-primary hover:shadow-md"
@@ -247,7 +247,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">WhatsApp</div>
-                  <div className="font-semibold text-foreground">+974 7738 9302</div>
+                  <div className="font-semibold text-foreground">+974 5023 2247</div>
                 </div>
               </a>
             </div>

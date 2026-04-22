@@ -41,13 +41,13 @@ export default function SofaCleaningPage() {
 
 Please send details and availability. Thank you!`
     const encodedMessage = encodeURIComponent(message)
-    window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, '_blank')
+    window.open(`https://api.whatsapp.com/send?phone=97450232247&text=${encodedMessage}`, '_blank')
   }
 
   const handleQuickWhatsApp = () => {
     const message = 'Hi, I want sofa cleaning service. Please send details and availability.'
     const encodedMessage = encodeURIComponent(message)
-    window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, '_blank')
+    window.open(`https://api.whatsapp.com/send?phone=97450232247&text=${encodedMessage}`, '_blank')
   }
 
   return (
@@ -66,9 +66,9 @@ Please send details and availability. Thank you!`
               <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
                 Home
               </Link>
-              <a href="tel:77389302" className="flex items-center gap-2 text-sm font-medium text-primary">
+              <a href="tel:5023 2247" className="flex items-center gap-2 text-sm font-medium text-primary">
                 <Phone className="h-4 w-4" />
-                77389302
+                5023 2247
               </a>
               <Button size="sm" className="gap-2" onClick={handleQuickWhatsApp}>
                 <MessageCircle className="h-4 w-4" />
@@ -521,7 +521,7 @@ Please send details and availability. Thank you!`
                     className="flex-1 h-12 text-base font-semibold gap-2"
                     asChild
                   >
-                    <a href="tel:77389302">
+                    <a href="tel:5023 2247">
                       <Phone className="h-5 w-5" />
                       Call Now
                     </a>
@@ -555,7 +555,7 @@ Please send details and availability. Thank you!`
                 <h3 className="text-lg font-bold text-foreground mb-4">Quick Contact</h3>
                 <div className="space-y-4">
                   <a 
-                    href="tel:77389302"
+                    href="tel:5023 2247"
                     className="flex items-center gap-3 text-foreground hover:text-primary transition-colors"
                   >
                     <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -563,7 +563,7 @@ Please send details and availability. Thank you!`
                     </div>
                     <div>
                       <div className="font-semibold">Call Us</div>
-                      <div className="text-sm text-muted-foreground">77389302</div>
+                      <div className="text-sm text-muted-foreground">5023 2247</div>
                     </div>
                   </a>
                   <button 
@@ -606,7 +606,7 @@ Please send details and availability. Thank you!`
       <div className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t p-3 md:hidden safe-area-bottom">
         <div className="flex gap-2">
           <Button asChild className="flex-1 h-12 gap-2">
-            <a href="tel:77389302">
+            <a href="tel:5023 2247">
               <Phone className="h-5 w-5" />
               Call
             </a>

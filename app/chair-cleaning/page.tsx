@@ -105,13 +105,13 @@ export default function ChairCleaningPage() {
 
 Please send details and availability.`
     const encodedMessage = encodeURIComponent(message)
-    window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, '_blank')
+    window.open(`https://api.whatsapp.com/send?phone=97450232247&text=${encodedMessage}`, '_blank')
   }
 
   const handleQuickWhatsApp = () => {
     const message = 'Hi, I need chair cleaning service. Please send details and availability.'
     const encodedMessage = encodeURIComponent(message)
-    window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, '_blank')
+    window.open(`https://api.whatsapp.com/send?phone=97450232247&text=${encodedMessage}`, '_blank')
   }
 
   return (
@@ -534,7 +534,7 @@ Please send details and availability.`
                     className="flex-1 h-12 text-base font-semibold"
                     asChild
                   >
-                    <a href="tel:+97477389302">
+                    <a href="tel:+97450232247">
                       <Phone className="mr-2 h-5 w-5" />
                       Call Now
                     </a>
@@ -568,7 +568,7 @@ Please send details and availability.`
                 <h3 className="text-lg font-semibold text-foreground mb-4">Quick Contact</h3>
                 <div className="space-y-4">
                   <a 
-                    href="tel:+97477389302" 
+                    href="tel:+97450232247" 
                     className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -576,7 +576,7 @@ Please send details and availability.`
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Call us</p>
-                      <p className="font-semibold text-foreground">+974 7738 9302</p>
+                      <p className="font-semibold text-foreground">+974 5023 2247</p>
                     </div>
                   </a>
                   <button 
@@ -588,7 +588,7 @@ Please send details and availability.`
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">WhatsApp</p>
-                      <p className="font-semibold text-foreground">+974 7738 9302</p>
+                      <p className="font-semibold text-foreground">+974 5023 2247</p>
                     </div>
                   </button>
                 </div>
@@ -640,7 +640,7 @@ Please send details and availability.`
             className="h-12 px-4"
             asChild
           >
-            <a href="tel:+97477389302">
+            <a href="tel:+97450232247">
               <Phone className="h-5 w-5" />
             </a>
           </Button>

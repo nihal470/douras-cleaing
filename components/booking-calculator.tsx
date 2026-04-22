@@ -105,7 +105,7 @@ export function BookingCalculator() {
 Please confirm my booking. Thank you!`
 
     const encodedMessage = encodeURIComponent(message)
-    window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, "_blank")
+    window.open(`https://api.whatsapp.com/send?phone=97450232247&text=${encodedMessage}`, "_blank")
     
     setIsSubmitting(false)
   }
@@ -527,11 +527,11 @@ Please confirm my booking. Thank you!`
                     <div className="h-px bg-border flex-1" />
                   </div>
                   <a 
-                    href="tel:+97477389302"
+                    href="tel:+97450232247"
                     className="flex items-center justify-center gap-2 w-full h-12 rounded-lg border-2 border-primary text-primary font-semibold hover:bg-primary/5 transition-colors"
                   >
                     <Phone className="h-5 w-5" />
-                    Call 7738 9302
+                    Call 5023 2247
                   </a>
                 </div>
 

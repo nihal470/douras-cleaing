@@ -42,14 +42,14 @@ export function Footer() {
             </p>
             <div className="flex gap-4">
               <a 
-                href="tel:77389302"
+                href="tel:50232247"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 hover:bg-background/20 transition-colors"
                 aria-label="Call us"
               >
                 <Phone className="h-5 w-5" />
               </a>
               <a 
-                href="https://api.whatsapp.com/send?phone=97477389302&text="
+                href="https://api.whatsapp.com/send?phone=97450232247&text="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 hover:bg-background/20 transition-colors"
@@ -114,8 +114,8 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <Phone className="h-5 w-5 text-primary mt-0.5" />
                 <div>
-                  <a href="tel:77389302" className="text-sm hover:text-primary transition-colors">
-                    77389302
+                  <a href="tel:50232247" className="text-sm hover:text-primary transition-colors">
+                    5023 2247
                   </a>
                 </div>
               </li>
@@ -123,12 +123,12 @@ export function Footer() {
                 <MessageCircle className="h-5 w-5 text-primary mt-0.5" />
                 <div>
                   <a 
-                    href="https://api.whatsapp.com/send?phone=97477389302&text="
+                    href="https://api.whatsapp.com/send?phone=97450232247&text="
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm hover:text-primary transition-colors"
                   >
-                    +974 7738 9302
+                    +974 5023 2247
                   </a>
                 </div>
               </li>

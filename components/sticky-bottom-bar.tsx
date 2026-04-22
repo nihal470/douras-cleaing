@@ -8,7 +8,7 @@ export function StickyBottomBar() {
       <div className="grid grid-cols-3 divide-x">
         {/* Call */}
         <a
-          href="tel:77389302"
+          href="tel:50232247"
           className="flex flex-col items-center justify-center py-3 gap-1 hover:bg-muted transition-colors"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary">
@@ -19,7 +19,7 @@ export function StickyBottomBar() {
 
         {/* WhatsApp */}
         <a
-          href="https://api.whatsapp.com/send?phone=97477389302&text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
+          href="https://api.whatsapp.com/send?phone=97450232247&text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center py-3 gap-1 hover:bg-muted transition-colors"

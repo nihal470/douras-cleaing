@@ -119,7 +119,7 @@ export function PricingSection() {
                 asChild
               >
                 <a 
-                  href={`https://api.whatsapp.com/send?phone=97477389302&text=Hi%20Douras,%20I%27m%20interested%20in%20the%20${plan.name}%20plan%20(QR${plan.price}/month).`}
+                  href={`https://api.whatsapp.com/send?phone=97450232247&text=Hi%20Douras,%20I%27m%20interested%20in%20the%20${plan.name}%20plan%20(QR${plan.price}/month).`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

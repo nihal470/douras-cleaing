@@ -10,7 +10,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: 'Douras | Professional Cleaning Services in Qatar',
-  description: 'Transform your space with Douras. Expert cleaning for homes, offices, and commercial spaces in Qatar. 10+ years experience, 500+ happy clients. Call 77389302 for free consultation.',
+  description: 'Transform your space with Douras. Expert cleaning for homes, offices, and commercial spaces in Qatar. 10+ years experience, 500+ happy clients. Call 5023 2247 for free consultation.',
   keywords: 'cleaning services qatar, house cleaning doha, office cleaning qatar, marble polishing, carpet cleaning, manpower supply qatar',
   openGraph: {
     title: 'Douras | Professional Cleaning Services in Qatar',

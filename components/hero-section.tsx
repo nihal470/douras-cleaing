@@ -75,9 +75,9 @@ export function HeroSection() {
                 className="w-full sm:w-auto gap-2 h-14 px-8 text-base font-semibold"
                 asChild
               >
-                <a href="tel:77389302">
+                <a href="tel:50232247">
                   <Phone className="h-5 w-5" />
-                  Call Now: 77389302
+                  Call Now: 50232247
                 </a>
               </Button>
               <Button 
@@ -87,7 +87,7 @@ export function HeroSection() {
                 asChild
               >
                 <a 
-                  href="https://api.whatsapp.com/send?phone=97477389302&text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
+                  href="https://api.whatsapp.com/send?phone=97450232247&text=Hi%20Douras,%20I%27d%20like%20to%20book%20a%20cleaning%20service."
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -129,7 +129,7 @@ export function HeroSection() {
 
 Please contact me. Thank you!`
               const encodedMessage = encodeURIComponent(message)
-              window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, '_blank')
+              window.open(`https://api.whatsapp.com/send?phone=97450232247&text=${encodedMessage}`, '_blank')
             }}>
               <div>
                 <label htmlFor="hero-name" className="sr-only">Your Name</label>

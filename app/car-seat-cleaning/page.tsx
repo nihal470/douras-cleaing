@@ -104,13 +104,13 @@ export default function CarSeatCleaningPage() {
 Please confirm availability. Thank you!`
 
     const encodedMessage = encodeURIComponent(message)
-    window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, '_blank')
+    window.open(`https://api.whatsapp.com/send?phone=97450232247&text=${encodedMessage}`, '_blank')
   }
 
   const handleGetQuote = () => {
     const message = `Hi, I need car seat cleaning service. Please send details and availability.`
     const encodedMessage = encodeURIComponent(message)
-    window.open(`https://api.whatsapp.com/send?phone=97477389302&text=${encodedMessage}`, '_blank')
+    window.open(`https://api.whatsapp.com/send?phone=97450232247&text=${encodedMessage}`, '_blank')
   }
 
   return (
@@ -491,7 +491,7 @@ Please confirm availability. Thank you!`
                       className="flex-1 h-12 text-base font-semibold"
                       asChild
                     >
-                      <a href="tel:+97477389302">
+                      <a href="tel:+97450232247">
                         <Phone className="mr-2 h-5 w-5" />
                         Call Now
                       </a>
@@ -539,12 +539,12 @@ Please confirm availability. Thank you!`
                 <div className="bg-background/10 rounded-2xl p-6">
                   <h4 className="font-bold mb-3">Quick Contact</h4>
                   <div className="space-y-3">
-                    <a href="tel:+97477389302" className="flex items-center gap-3 hover:text-primary transition-colors">
+                    <a href="tel:+97450232247" className="flex items-center gap-3 hover:text-primary transition-colors">
                       <Phone className="h-5 w-5" />
-                      +974 7738 9302
+                      +974 5023 2247
                     </a>
                     <a 
-                      href="https://api.whatsapp.com/send?phone=97477389302&text=Hi,%20I%20need%20car%20seat%20cleaning%20service."
+                      href="https://api.whatsapp.com/send?phone=97450232247&text=Hi,%20I%20need%20car%20seat%20cleaning%20service."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-3 hover:text-primary transition-colors"

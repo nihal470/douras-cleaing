@@ -51,14 +51,14 @@ export function Header() {
           {/* Desktop CTAs */}
           <div className="hidden md:flex md:items-center md:gap-3">
             <Button variant="ghost" size="sm" asChild>
-              <a href="tel:77389302">
+              <a href="tel:5023 2247">
                 <Phone className="h-4 w-4 mr-2" />
-                77389302
+                5023 2247
               </a>
             </Button>
             <Button size="sm" asChild>
               <a 
-                href="https://api.whatsapp.com/send?phone=97477389302&text="
+                href="https://api.whatsapp.com/send?phone=97450232247&text="
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -100,14 +100,14 @@ export function Header() {
             </div>
             <div className="mt-4 pt-4 border-t flex flex-col gap-3">
               <Button variant="outline" asChild>
-                <a href="tel:77389302">
+                <a href="tel:5023 2247">
                   <Phone className="h-4 w-4 mr-2" />
-                  Call: 77389302
+                  Call: 5023 2247
                 </a>
               </Button>
               <Button asChild>
                 <a 
-                  href="https://api.whatsapp.com/send?phone=97477389302&text="
+                  href="https://api.whatsapp.com/send?phone=97450232247&text="
                   target="_blank"
                   rel="noopener noreferrer"
                 >

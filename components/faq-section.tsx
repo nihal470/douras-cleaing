@@ -12,7 +12,7 @@ import {
 const faqs = [
   {
     question: 'How do I book a cleaning service?',
-    answer: 'Booking is simple! You can call us directly at 77389302, send a WhatsApp message, or fill out our contact form. We respond within 30 minutes and will confirm your booking immediately.',
+    answer: 'Booking is simple! You can call us directly at 50232247, send a WhatsApp message, or fill out our contact form. We respond within 30 minutes and will confirm your booking immediately.',
   },
   {
     question: 'What areas in Qatar do you serve?',
@@ -93,14 +93,14 @@ export function FAQSection() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button asChild>
-              <a href="tel:77389302">
+              <a href="tel:50232247">
                 <Phone className="mr-2 h-4 w-4" />
-                Call 77389302
+                Call 50232247
               </a>
             </Button>
             <Button variant="outline" asChild>
               <a 
-                href="https://api.whatsapp.com/send?phone=97477389302&text="
+                href="https://api.whatsapp.com/send?phone=97450232247&text="
                 target="_blank"
                 rel="noopener noreferrer"
               >
