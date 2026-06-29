@@ -3,6 +3,7 @@ import { HeroSection } from '@/components/hero-section'
 import { StatsSection } from '@/components/stats-section'
 import { ServicesSection } from '@/components/services-section'
 import { WhyUsSection } from '@/components/why-us-section'
+import { ProcessSection } from '@/components/process-section'
 import { BookingCalculator } from '@/components/booking-calculator'
 import { PricingSection } from '@/components/pricing-section'
 import { TestimonialsSection } from '@/components/testimonials-section'
@@ -20,6 +21,7 @@ export default function HomePage() {
         <StatsSection />
         <ServicesSection />
         <WhyUsSection />
+        <ProcessSection />
         <BookingCalculator />
         <PricingSection />
         <TestimonialsSection />

@@ -49,11 +49,11 @@ export function TestimonialsSection() {
       </div>
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary mb-4">
+          <span className="eyebrow-pill mb-4">
             <Star className="h-4 w-4 fill-primary" />
-            <span>4.9 rating on Google</span>
-          </div>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            4.9 rating on Google
+          </span>
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl text-balance">
             What Our Customers Say
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -65,7 +65,7 @@ export function TestimonialsSection() {
           {testimonials.map((testimonial) => (
             <div
               key={testimonial.name}
-              className="relative rounded-xl border bg-background p-6 sm:p-8"
+              className="relative rounded-[2rem] bg-muted p-6 sm:p-8"
             >
               <Quote className="absolute top-6 right-6 h-8 w-8 text-primary/10" />
               

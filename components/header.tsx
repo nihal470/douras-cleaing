@@ -1,8 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Phone, MessageCircle, Menu, X, ChevronDown } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Phone, MapPin, Mail, Menu, X, ChevronDown, ArrowUpRight, Youtube, Linkedin, Facebook, Instagram } from 'lucide-react'
 
 const serviceLinks = [
   { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
@@ -11,10 +10,18 @@ const serviceLinks = [
 ]
 
 const navigation = [
+  { name: 'Home', href: '/' },
   { name: 'Services', href: '#services', children: serviceLinks },
   { name: 'Pricing', href: '#pricing' },
   { name: 'FAQ', href: '/faq' },
   { name: 'Contact', href: '#contact' },
+]
+
+const socials = [
+  { name: 'YouTube', href: '#', icon: Youtube },
+  { name: 'LinkedIn', href: '#', icon: Linkedin },
+  { name: 'Facebook', href: '#', icon: Facebook },
+  { name: 'Instagram', href: '#', icon: Instagram },
 ]
 
 export function Header() {
@@ -22,125 +29,75 @@ export function Header() {
   const [servicesOpen, setServicesOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b">
-      {/* Background pattern */}
-      <div 
-        className="absolute inset-0 bg-repeat opacity-[0.03] pointer-events-none"
-        style={{ backgroundImage: 'url(/images/header-pattern.jpg)', backgroundSize: '200px' }}
-        aria-hidden="true"
-      />
-      <nav className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
-          <a href="#" className="flex items-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/douras-logo.png"
-              alt="Douras"
-              className="h-8 w-auto"
-            />
-          </a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:gap-8">
-            {navigation.map((item) =>
-              item.children ? (
-                <div key={item.name} className="relative group">
-                  <button
-                    type="button"
-                    className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {item.name}
-                    <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
-                  </button>
-                  <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                    <div className="min-w-48 rounded-lg border bg-card shadow-lg py-2">
-                      <a
-                        href="#services"
-                        className="block px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-                      >
-                        All Services
-                      </a>
-                      {item.children.map((child) => (
-                        <a
-                          key={child.name}
-                          href={child.href}
-                          className="block px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-                        >
-                          {child.name}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ) : (
+    <header className="fixed top-0 left-0 right-0 z-50">
+      {/* Top utility bar */}
+      <div className="hidden md:block bg-secondary text-secondary-foreground">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-11 items-center justify-between text-sm">
+            <div className="flex items-center gap-6">
+              <span className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-primary" />
+                Doha, Qatar — Doorstep Service
+              </span>
+              <span className="hidden lg:flex items-center gap-2">
+                <Mail className="h-4 w-4 text-primary" />
+                info@douras.qa
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {socials.map((s) => (
                 <a
-                  key={item.name}
-                  href={item.href}
-                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  key={s.name}
+                  href={s.href}
+                  aria-label={s.name}
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                 >
-                  {item.name}
+                  <s.icon className="h-3.5 w-3.5" />
                 </a>
-              )
-            )}
+              ))}
+            </div>
           </div>
-
-          {/* Desktop CTAs */}
-          <div className="hidden md:flex md:items-center md:gap-3">
-            <Button variant="ghost" size="sm" asChild>
-              <a href="tel:5023 2247">
-                <Phone className="h-4 w-4 mr-2" />
-                5023 2247
-              </a>
-            </Button>
-            <Button size="sm" asChild>
-              <a 
-                href="https://api.whatsapp.com/send?phone=97450232247&text="
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="h-4 w-4 mr-2" />
-                WhatsApp
-              </a>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </button>
         </div>
+      </div>
 
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t py-4">
-            <div className="space-y-1">
+      {/* Main bar */}
+      <div className="bg-card/95 backdrop-blur-sm border-b">
+        <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 lg:h-20 items-center justify-between gap-4">
+            {/* Logo + Call us */}
+            <div className="flex items-center gap-6">
+              <a href="/" className="flex items-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/douras-logo.png" alt="Douras" className="h-8 lg:h-9 w-auto" />
+              </a>
+              <a href="tel:50232247" className="hidden xl:flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10">
+                  <Phone className="h-5 w-5 text-primary" />
+                </span>
+                <span className="leading-tight">
+                  <span className="block text-xs text-muted-foreground">Call Us</span>
+                  <span className="block text-base font-bold text-foreground">5023 2247</span>
+                </span>
+              </a>
+            </div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex md:items-center md:gap-7">
               {navigation.map((item) =>
                 item.children ? (
-                  <div key={item.name}>
+                  <div key={item.name} className="relative group">
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-                      onClick={() => setServicesOpen(!servicesOpen)}
+                      className="flex items-center gap-1 text-sm font-semibold text-foreground transition-colors hover:text-primary"
                     >
                       {item.name}
-                      <ChevronDown className={`h-5 w-5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
                     </button>
-                    {servicesOpen && (
-                      <div className="ml-3 mt-1 space-y-1 border-l pl-3">
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                      <div className="min-w-52 rounded-2xl border bg-card shadow-xl p-2">
                         <a
                           href="#services"
-                          className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-                          onClick={() => setMobileMenuOpen(false)}
+                          className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary"
                         >
                           All Services
                         </a>
@@ -148,48 +105,118 @@ export function Header() {
                           <a
                             key={child.name}
                             href={child.href}
-                            className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-                            onClick={() => setMobileMenuOpen(false)}
+                            className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary"
                           >
                             {child.name}
                           </a>
                         ))}
                       </div>
-                    )}
+                    </div>
                   </div>
                 ) : (
                   <a
                     key={item.name}
                     href={item.href}
-                    className="block rounded-lg px-3 py-2.5 text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-sm font-semibold text-foreground transition-colors hover:text-primary"
                   >
                     {item.name}
                   </a>
                 )
               )}
             </div>
-            <div className="mt-4 pt-4 border-t flex flex-col gap-3">
-              <Button variant="outline" asChild>
-                <a href="tel:5023 2247">
-                  <Phone className="h-4 w-4 mr-2" />
+
+            {/* CTA */}
+            <a
+              href="#contact"
+              className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-5 lg:px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
+            >
+              Make Appointment
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-foreground/20">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </a>
+
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-foreground hover:bg-muted"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+
+          {/* Mobile Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden border-t py-4">
+              <div className="space-y-1">
+                {navigation.map((item) =>
+                  item.children ? (
+                    <div key={item.name}>
+                      <button
+                        type="button"
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold text-foreground hover:bg-muted"
+                        onClick={() => setServicesOpen(!servicesOpen)}
+                      >
+                        {item.name}
+                        <ChevronDown className={`h-5 w-5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      {servicesOpen && (
+                        <div className="ml-3 mt-1 space-y-1 border-l pl-3">
+                          <a
+                            href="#services"
+                            className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                            onClick={() => setMobileMenuOpen(false)}
+                          >
+                            All Services
+                          </a>
+                          {item.children.map((child) => (
+                            <a
+                              key={child.name}
+                              href={child.href}
+                              className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              {child.name}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      className="block rounded-lg px-3 py-2.5 text-base font-semibold text-foreground hover:bg-muted"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.name}
+                    </a>
+                  )
+                )}
+              </div>
+              <div className="mt-4 pt-4 border-t flex flex-col gap-3">
+                <a
+                  href="tel:50232247"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-5 py-3 text-sm font-semibold text-primary"
+                >
+                  <Phone className="h-4 w-4" />
                   Call: 5023 2247
                 </a>
-              </Button>
-              <Button asChild>
-                <a 
-                  href="https://api.whatsapp.com/send?phone=97450232247&text="
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+                  onClick={() => setMobileMenuOpen(false)}
                 >
-                  <MessageCircle className="h-4 w-4 mr-2" />
-                  WhatsApp Us
+                  Make Appointment
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
-              </Button>
+              </div>
             </div>
-          </div>
-        )}
-      </nav>
+          )}
+        </nav>
+      </div>
     </header>
   )
 }

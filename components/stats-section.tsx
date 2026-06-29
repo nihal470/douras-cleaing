@@ -1,56 +1,59 @@
-import { Users, Clock, Award, CheckCircle } from 'lucide-react'
-
 const stats = [
-  { 
-    value: '10+', 
-    label: 'Years Experience', 
-    icon: Award,
-    description: 'Trusted expertise'
+  {
+    value: '98%',
+    label: 'Customer Satisfaction Rate',
+    description: 'Delivering consistent, high-quality cleaning that keeps every space fresh and comfortable.',
   },
-  { 
-    value: '500+', 
-    label: 'Happy Clients', 
-    icon: Users,
-    description: 'Across Qatar'
+  {
+    value: '4.9/5',
+    label: 'Average Customer Rating',
+    description: 'Trusted across Qatar for reliable, detail-focused cleaning with outstanding results every time.',
   },
-  { 
-    value: '24/7', 
-    label: 'Support Available', 
-    icon: Clock,
-    description: 'Always here for you'
-  },
-  { 
-    value: '50+', 
-    label: 'Trained Staff', 
-    icon: CheckCircle,
-    description: 'Verified professionals'
+  {
+    value: '10+',
+    label: 'Years of Work Experience',
+    description: 'Bringing years of expertise to provide professional, efficient, and high-standard cleaning services.',
   },
 ]
 
 export function StatsSection() {
   return (
-    <section className="bg-primary py-12 md:py-16">
+    <section className="bg-background py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
-          {stats.map((stat) => (
-            <div 
-              key={stat.label} 
-              className="text-center"
-            >
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-foreground/10 mb-3">
-                <stat.icon className="h-6 w-6 text-primary-foreground" />
+        <div className="relative rounded-[2rem] bg-muted px-6 py-12 md:px-12 md:py-16 overflow-hidden">
+          {/* Floating soap */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/genfresco/soapp-1.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute -top-6 left-1/2 hidden md:block w-28 -translate-x-1/2"
+          />
+          {/* Floating bottle */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/genfresco/can-1.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute -bottom-4 right-6 hidden lg:block w-20"
+          />
+
+          <div className="relative grid gap-10 md:grid-cols-3 md:gap-0">
+            {stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`text-center px-4 ${i < stats.length - 1 ? 'md:border-r md:border-dashed md:border-primary/30' : ''}`}
+              >
+                <div className="font-display text-5xl font-extrabold text-primary md:text-6xl">
+                  {stat.value}
+                </div>
+                <div className="mt-3 text-lg font-bold text-foreground">{stat.label}</div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground max-w-xs mx-auto">
+                  {stat.description}
+                </p>
               </div>
-              <div className="text-3xl font-bold text-primary-foreground md:text-4xl">
-                {stat.value}
-              </div>
-              <div className="mt-1 text-sm font-medium text-primary-foreground/90">
-                {stat.label}
-              </div>
-              <div className="mt-0.5 text-xs text-primary-foreground/70 hidden sm:block">
-                {stat.description}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

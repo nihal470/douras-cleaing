@@ -1,88 +1,69 @@
-import { Shield, Clock, Award, ThumbsUp, Sparkles, HeadphonesIcon } from 'lucide-react'
+import { Check, ArrowUpRight } from 'lucide-react'
 
-const features = [
-  {
-    icon: Shield,
-    title: 'Verified Staff',
-    description: 'All our cleaning professionals undergo thorough background checks and verification.',
-  },
-  {
-    icon: Clock,
-    title: '30-Min Response',
-    description: 'Quick response times. We get back to you within 30 minutes during business hours.',
-  },
-  {
-    icon: Award,
-    title: '10+ Years Experience',
-    description: 'Decade of experience serving homes and businesses across Qatar.',
-  },
-  {
-    icon: ThumbsUp,
-    title: 'Satisfaction Guaranteed',
-    description: 'Not happy with our service? We will re-clean at no extra cost.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Eco-Friendly Products',
-    description: 'We use professional, eco-friendly cleaning products safe for your family.',
-  },
-  {
-    icon: HeadphonesIcon,
-    title: '24/7 Support',
-    description: 'Round-the-clock support for emergencies and urgent cleaning needs.',
-  },
-]
+const points = ['Professional & Verified Team', 'Reliable Service Quality', 'Safe & Hygienic Products', '24/7 Support Available']
 
 export function WhyUsSection() {
   return (
-    <section className="relative bg-card py-16 md:py-24 overflow-hidden">
-      {/* Background image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.03]"
-        style={{ backgroundImage: 'url(/images/why-us-bg.jpg)' }}
-        aria-hidden="true"
-      />
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        {/* Radial gradient center */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-gradient-to-r from-primary/3 via-primary/5 to-primary/3 rounded-full blur-[80px]" />
-        {/* Cross-hatch subtle pattern */}
-        <div 
-          className="absolute inset-0 opacity-[0.02]"
-          style={{
-            backgroundImage: `repeating-linear-gradient(0deg, currentColor 0px, currentColor 1px, transparent 1px, transparent 50px), repeating-linear-gradient(90deg, currentColor 0px, currentColor 1px, transparent 1px, transparent 50px)`,
-          }}
-        />
-      </div>
+    <section className="relative bg-background py-16 md:py-24 overflow-hidden">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Why Choose Douras?
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We&apos;re committed to providing exceptional cleaning services with professionalism and care.
-          </p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="flex gap-4 rounded-xl border bg-background p-6"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 flex-shrink-0">
-                <feature.icon className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground mb-1">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+          {/* Image */}
+          <div className="relative">
+            <div className="overflow-hidden rounded-[2rem] rounded-bl-[5rem]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/genfresco/service-single3.webp"
+                alt="Douras cleaning professional at work"
+                className="h-full w-full object-cover aspect-[4/3]"
+              />
             </div>
-          ))}
+            {/* Award badge card */}
+            <div className="absolute -bottom-6 right-6 flex items-center gap-3 rounded-2xl bg-muted p-4 shadow-lg max-w-[240px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/genfresco/arward.webp" alt="Award winning service" className="h-14 w-auto" />
+              <span className="text-sm font-bold text-foreground leading-tight">
+                Certified &amp; Award Winning Service
+              </span>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div>
+            <span className="eyebrow-pill">Who We Are</span>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl text-balance">
+              Crafting Spotless, Healthier Living Spaces
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground leading-relaxed text-pretty">
+              Douras delivers reliable, high-quality cleaning services that keep your home and office
+              fresh, hygienic, and perfectly maintained every single day across Qatar.
+            </p>
+
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {points.map((p) => (
+                <li key={p} className="flex items-center gap-3 font-semibold text-foreground">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <a
+                href="#contact"
+                className="group inline-flex items-center justify-between gap-3 rounded-full bg-primary pl-7 pr-2 py-2 text-base font-bold text-primary-foreground transition-transform hover:scale-[1.03]"
+              >
+                Discover More
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-card text-foreground">
+                  <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" />
+                </span>
+              </a>
+              <a href="tel:50232247" className="text-lg font-bold text-foreground hover:text-primary">
+                Call Us: 5023 2247
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
