@@ -41,7 +41,7 @@ export function Header() {
               </span>
               <span className="hidden lg:flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary" />
-                info@douras.qa
+                info@douras.com
               </span>
             </div>
             <div className="flex items-center gap-2">

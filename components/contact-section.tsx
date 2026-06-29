@@ -310,7 +310,7 @@ export function ContactSection() {
 
             {/* Email */}
             <a 
-              href="mailto:info@douras.qa"
+              href="mailto:info@douras.com"
               className="flex items-center gap-4 rounded-xl border bg-background p-5 transition-all hover:border-primary hover:shadow-md"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
@@ -318,7 +318,7 @@ export function ContactSection() {
               </div>
               <div>
                 <div className="text-sm text-muted-foreground">Email Us</div>
-                <div className="font-semibold text-foreground">info@douras.qa</div>
+                <div className="font-semibold text-foreground">info@douras.com</div>
               </div>
             </a>
           </div>

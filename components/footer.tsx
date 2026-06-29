@@ -60,7 +60,7 @@ export function Footer() {
                 <MessageCircle className="h-5 w-5" />
               </a>
               <a 
-                href="mailto:info@douras.qa"
+                href="mailto:info@douras.com"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 hover:bg-background/20 transition-colors"
                 aria-label="Email us"
               >
@@ -137,8 +137,8 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <Mail className="h-5 w-5 text-primary mt-0.5" />
                 <div>
-                  <a href="mailto:info@douras.qa" className="text-sm hover:text-primary transition-colors">
-                    info@douras.qa
+                  <a href="mailto:info@douras.com" className="text-sm hover:text-primary transition-colors">
+                    info@douras.com
                   </a>
                 </div>
               </li>
