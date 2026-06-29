@@ -22,10 +22,10 @@ export function Header() {
   const [servicesOpen, setServicesOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b overflow-hidden">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b">
       {/* Background pattern */}
       <div 
-        className="absolute inset-0 bg-repeat opacity-[0.03]"
+        className="absolute inset-0 bg-repeat opacity-[0.03] pointer-events-none"
         style={{ backgroundImage: 'url(/images/header-pattern.jpg)', backgroundSize: '200px' }}
         aria-hidden="true"
       />
