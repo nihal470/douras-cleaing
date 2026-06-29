@@ -32,11 +32,13 @@ export function Header() {
       <nav className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-              <span className="text-lg font-bold text-primary-foreground">D</span>
-            </div>
-            <span className="text-xl font-bold text-foreground">Douras</span>
+          <a href="#" className="flex items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/douras-logo.png"
+              alt="Douras"
+              className="h-8 w-auto"
+            />
           </a>
 
           {/* Desktop Navigation */}

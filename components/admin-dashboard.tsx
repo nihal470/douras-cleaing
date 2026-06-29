@@ -22,7 +22,6 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import {
-  Sparkles,
   LogOut,
   Users,
   Clock,
@@ -161,11 +160,14 @@ export function AdminDashboard({ bookings: initialBookings, contactRequests: ini
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center">
-                <Sparkles className="h-5 w-5 text-primary-foreground" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/douras-logo.png"
+                alt="Douras"
+                className="h-8 w-auto"
+              />
               <div>
-                <h1 className="font-bold text-foreground">Douras Admin</h1>
+                <h1 className="font-bold text-foreground">Admin</h1>
                 <p className="text-xs text-muted-foreground">{userEmail}</p>
               </div>
             </div>

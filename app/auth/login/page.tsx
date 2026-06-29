@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { Sparkles, Shield, Lock, Mail } from 'lucide-react'
+import { Shield, Lock, Mail } from 'lucide-react'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -66,10 +66,12 @@ export default function LoginPage() {
         {/* Logo and branding */}
         <div className="flex flex-col items-center mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center">
-              <Sparkles className="h-6 w-6 text-primary-foreground" />
-            </div>
-            <span className="text-3xl font-bold text-foreground">Douras</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/douras-logo.png"
+              alt="Douras"
+              className="h-10 w-auto"
+            />
           </div>
           <p className="text-muted-foreground text-sm">Admin Portal</p>
         </div>

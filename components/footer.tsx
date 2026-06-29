@@ -31,11 +31,13 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <a href="#" className="flex items-center gap-2 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-                <span className="text-lg font-bold text-primary-foreground">D</span>
-              </div>
-              <span className="text-xl font-bold">Douras</span>
+            <a href="#" className="inline-flex items-center mb-4 rounded-lg bg-background px-3 py-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/douras-logo.png"
+                alt="Douras"
+                className="h-8 w-auto"
+              />
             </a>
             <p className="text-sm text-background/70 mb-6 leading-relaxed">
               Professional cleaning and manpower services in Qatar. Trusted by 500+ homes and businesses.
