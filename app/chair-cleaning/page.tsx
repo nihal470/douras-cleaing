@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
+import { Header } from '@/components/header'
 import { 
   Phone, 
   MessageCircle, 
@@ -16,7 +16,6 @@ import {
   Shield,
   Star,
   ChevronRight,
-  ArrowLeft,
   Armchair
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -116,21 +115,11 @@ Please send details and availability.`
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Back Navigation */}
-      <div className="bg-card border-b">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
-          <Link 
-            href="/" 
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Home
-          </Link>
-        </div>
-      </div>
+      {/* Global Header */}
+      <Header />
 
       {/* Hero Section */}
-      <section className="relative bg-foreground text-background overflow-hidden">
+      <section className="relative pt-24 md:pt-32 bg-foreground text-background overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-30"
           style={{ backgroundImage: 'url(/images/chair-cleaning-hero.jpg)' }}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Phone, MapPin, Mail, Menu, X, ChevronDown, ArrowUpRight, Youtube, Linkedin, Facebook, Instagram } from 'lucide-react'
 
 const serviceLinks = [
@@ -31,6 +32,17 @@ const socials = [
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const pathname = usePathname()
+
+  const servicePaths = serviceLinks.map((s) => s.href)
+  const isServiceActive = servicePaths.includes(pathname)
+
+  const isNavActive = (item: { href: string; children?: { href: string }[] }) => {
+    if (item.children) return isServiceActive
+    if (item.href === '/') return pathname === '/'
+    if (item.href.startsWith('/')) return pathname === item.href
+    return false
+  }
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
@@ -92,7 +104,8 @@ export function Header() {
                   <div key={item.name} className="relative group">
                     <button
                       type="button"
-                      className="flex items-center gap-1 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                      aria-current={isNavActive(item) ? 'page' : undefined}
+                      className={`flex items-center gap-1 text-sm font-semibold transition-colors hover:text-primary ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                     >
                       {item.name}
                       <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
@@ -109,7 +122,8 @@ export function Header() {
                           <a
                             key={child.name}
                             href={child.href}
-                            className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary"
+                            aria-current={pathname === child.href ? 'page' : undefined}
+                            className={`block rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-muted hover:text-primary ${pathname === child.href ? 'bg-muted text-primary' : 'text-foreground'}`}
                           >
                             {child.name}
                           </a>
@@ -121,7 +135,8 @@ export function Header() {
                   <a
                     key={item.name}
                     href={item.href}
-                    className="text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                    aria-current={isNavActive(item) ? 'page' : undefined}
+                    className={`text-sm font-semibold transition-colors hover:text-primary ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                   >
                     {item.name}
                   </a>
@@ -160,7 +175,8 @@ export function Header() {
                     <div key={item.name}>
                       <button
                         type="button"
-                        className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold text-foreground hover:bg-muted"
+                        aria-current={isNavActive(item) ? 'page' : undefined}
+                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold hover:bg-muted ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                         onClick={() => setServicesOpen(!servicesOpen)}
                       >
                         {item.name}
@@ -179,7 +195,8 @@ export function Header() {
                             <a
                               key={child.name}
                               href={child.href}
-                              className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                              aria-current={pathname === child.href ? 'page' : undefined}
+                              className={`block rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted hover:text-foreground ${pathname === child.href ? 'text-primary' : 'text-muted-foreground'}`}
                               onClick={() => setMobileMenuOpen(false)}
                             >
                               {child.name}
@@ -192,7 +209,8 @@ export function Header() {
                     <a
                       key={item.name}
                       href={item.href}
-                      className="block rounded-lg px-3 py-2.5 text-base font-semibold text-foreground hover:bg-muted"
+                      aria-current={isNavActive(item) ? 'page' : undefined}
+                      className={`block rounded-lg px-3 py-2.5 text-base font-semibold hover:bg-muted ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.name}

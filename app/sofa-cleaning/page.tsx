@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
+import { Header } from '@/components/header'
 import { 
   Phone, 
   MessageCircle, 
@@ -52,35 +52,11 @@ Please send details and availability. Thank you!`
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b">
-        <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center">
-                <Sparkles className="h-6 w-6 text-primary-foreground" />
-              </div>
-              <span className="font-bold text-xl text-foreground">Douras</span>
-            </Link>
-            <div className="hidden md:flex items-center gap-4">
-              <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
-                Home
-              </Link>
-              <a href="tel:5023 2247" className="flex items-center gap-2 text-sm font-medium text-primary">
-                <Phone className="h-4 w-4" />
-                5023 2247
-              </a>
-              <Button size="sm" className="gap-2" onClick={handleQuickWhatsApp}>
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp
-              </Button>
-            </div>
-          </div>
-        </nav>
-      </header>
+      {/* Global Header */}
+      <Header />
 
       {/* Hero Section */}
-      <section className="relative pt-16 bg-foreground text-background overflow-hidden">
+      <section className="relative pt-24 md:pt-32 bg-foreground text-background overflow-hidden">
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-30"
           style={{ backgroundImage: 'url(/images/sofa-cleaning-hero.jpg)' }}
