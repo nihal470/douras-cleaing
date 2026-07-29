@@ -7,6 +7,10 @@ const serviceLinks = [
   { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
   { name: 'Car Seat Cleaning', href: '/car-seat-cleaning' },
   { name: 'Chair Cleaning', href: '/chair-cleaning' },
+  { name: 'Residential Cleaning', href: '/residential-cleaning' },
+  { name: 'Carpet Cleaning', href: '/carpet-cleaning' },
+  { name: 'Mattress Cleaning', href: '/mattress-cleaning' },
+  { name: 'Hospitality Cleaning', href: '/hospitality-cleaning' },
 ]
 
 const navigation = [
