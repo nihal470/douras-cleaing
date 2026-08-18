@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, MapPin, Mail, Menu, X, ChevronDown, ArrowUpRight, Youtube, Linkedin, Facebook, Instagram } from 'lucide-react'
+import { LanguageToggle } from '@/components/language-toggle'
 
 const serviceLinks = [
   { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
@@ -60,17 +61,20 @@ export function Header() {
                 info@douras.com
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              {socials.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  aria-label={s.name}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-                >
-                  <s.icon className="h-3.5 w-3.5" />
-                </a>
-              ))}
+            <div className="flex items-center gap-3">
+              <LanguageToggle />
+              <div className="flex items-center gap-2">
+                {socials.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    aria-label={s.name}
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                  >
+                    <s.icon className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -155,15 +159,18 @@ export function Header() {
               </span>
             </a>
 
-            {/* Mobile Menu Button */}
-            <button
-              type="button"
-              className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-foreground hover:bg-muted"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
+            {/* Mobile actions */}
+            <div className="flex items-center gap-2 md:hidden">
+              <LanguageToggle />
+              <button
+                type="button"
+                className="inline-flex items-center justify-center rounded-lg p-2 text-foreground hover:bg-muted"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              </button>
+            </div>
           </div>
 
           {/* Mobile Menu */}
@@ -219,6 +226,10 @@ export function Header() {
                 )}
               </div>
               <div className="mt-4 pt-4 border-t flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium text-muted-foreground">Language</span>
+                  <LanguageToggle />
+                </div>
                 <a
                   href="tel:50232247"
                   className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-5 py-3 text-sm font-semibold text-primary"
