@@ -27,6 +27,15 @@ function loadCache(): Record<string, string> {
 }
 
 let memoryCache: Record<string, string> = {}
+/* reverse map: Arabic text -> English original, for reliable restore */
+let reverseCache: Record<string, string> = {}
+
+function rebuildReverseCache() {
+  reverseCache = {}
+  for (const [en, ar] of Object.entries(memoryCache)) {
+    if (ar && ar !== en) reverseCache[ar.trim()] = en
+  }
+}
 
 function saveCache() {
   try {
@@ -50,6 +59,7 @@ async function translateString(text: string): Promise<string> {
     const translated: string = (data?.[0] || []).map((seg: unknown[]) => seg?.[0] || '').join('')
     const result = translated || text
     memoryCache[key] = result
+    if (result !== key) reverseCache[result.trim()] = key
     return result
   } catch {
     return text
@@ -70,7 +80,10 @@ async function pool<T>(items: T[], limit: number, worker: (item: T) => Promise<v
 
 /* ---------- DOM walking ---------- */
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'SVG', 'PATH'])
-const hasLetters = (s: string) => /[A-Za-z\u00C0-\u024F]/.test(s)
+// Accept Latin letters (for EN->AR) and Arabic letters (so AR nodes can be
+// found again and restored back to English on EN->AR toggle back).
+const hasLetters = (s: string) =>
+  /[A-Za-z\u00C0-\u024F\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(s)
 
 /* Map of text node -> original English content, so we can restore. */
 const originals = new WeakMap<Text, string>()
@@ -134,12 +147,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     applyingRef.current = false
   }, [])
 
-  /* Restore all nodes back to their stored English originals. */
+  /* Restore all nodes back to English, in-place (no reload). */
   const restoreTree = useCallback(() => {
     applyingRef.current = true
     const nodes = collectTextNodes(document.body)
     nodes.forEach((node) => {
-      if (originals.has(node)) node.nodeValue = originals.get(node)!
+      const current = node.nodeValue || ''
+      // 1) Prefer the exact original captured this session.
+      if (originals.has(node)) {
+        node.nodeValue = originals.get(node)!
+        return
+      }
+      // 2) Fallback: reverse-map Arabic text back to English from the cache.
+      const trimmed = current.trim()
+      const english = reverseCache[trimmed]
+      if (english) {
+        const leading = current.match(/^\s*/)?.[0] ?? ''
+        const trailing = current.match(/\s*$/)?.[0] ?? ''
+        node.nodeValue = leading + english + trailing
+      }
     })
     applyingRef.current = false
   }, [])
@@ -155,6 +181,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         await translateTree(document.body)
         setIsTranslating(false)
       } else {
+        // Stop the observer synchronously so its async callback can't
+        // re-translate the text we are about to restore to English.
+        if (debounceRef.current) clearTimeout(debounceRef.current)
+        observerRef.current?.disconnect()
+        observerRef.current = null
         restoreTree()
       }
     },
@@ -180,6 +211,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   /* Initial load: read persisted preference and apply. */
   useEffect(() => {
     memoryCache = loadCache()
+    rebuildReverseCache()
     const stored = (localStorage.getItem(STORAGE_KEY) as Lang | null) || 'en'
     setLangState(stored)
     void applyLang(stored)
