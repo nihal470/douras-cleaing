@@ -18,11 +18,11 @@ export default function HomePage() {
       <Header />
       <main className="pb-20 md:pb-0">
         <HeroSection />
+        <BookingCalculator />
         <StatsSection />
         <ServicesSection />
         <WhyUsSection />
         <ProcessSection />
-        <BookingCalculator />
         <PricingSection />
         <TestimonialsSection />
         <ContactSection />
