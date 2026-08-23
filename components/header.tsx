@@ -3,24 +3,8 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, MapPin, Mail, Menu, X, ChevronDown, ArrowUpRight, Youtube, Linkedin, Facebook, Instagram } from 'lucide-react'
-
-const serviceLinks = [
-  { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
-  { name: 'Car Seat Cleaning', href: '/car-seat-cleaning' },
-  { name: 'Chair Cleaning', href: '/chair-cleaning' },
-  { name: 'Residential Cleaning', href: '/residential-cleaning' },
-  { name: 'Carpet Cleaning', href: '/carpet-cleaning' },
-  { name: 'Mattress Cleaning', href: '/mattress-cleaning' },
-  { name: 'Hospitality Cleaning', href: '/hospitality-cleaning' },
-]
-
-const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Services', href: '#services', children: serviceLinks },
-  { name: 'Pricing', href: '#pricing' },
-  { name: 'FAQ', href: '/faq' },
-  { name: 'Contact', href: '#contact' },
-]
+import { useLanguage } from '@/lib/i18n/language-context'
+import { LanguageToggle } from '@/components/language-toggle'
 
 const socials = [
   { name: 'YouTube', href: '#', icon: Youtube },
@@ -33,6 +17,25 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const pathname = usePathname()
+  const { t } = useLanguage()
+
+  const serviceLinks = [
+    { name: t.services.sofa, href: '/sofa-cleaning' },
+    { name: t.services.carSeat, href: '/car-seat-cleaning' },
+    { name: t.services.chair, href: '/chair-cleaning' },
+    { name: t.services.residential, href: '/residential-cleaning' },
+    { name: t.services.carpet, href: '/carpet-cleaning' },
+    { name: t.services.mattress, href: '/mattress-cleaning' },
+    { name: t.services.hospitality, href: '/hospitality-cleaning' },
+  ]
+
+  const navigation = [
+    { name: t.nav.home, href: '/' },
+    { name: t.nav.services, href: '#services', children: serviceLinks },
+    { name: t.nav.pricing, href: '#pricing' },
+    { name: t.nav.faq, href: '/faq' },
+    { name: t.nav.contact, href: '#contact' },
+  ]
 
   const servicePaths = serviceLinks.map((s) => s.href)
   const isServiceActive = servicePaths.includes(pathname)
@@ -53,24 +56,27 @@ export function Header() {
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-primary" />
-                Doha, Qatar — Doorstep Service
+                {t.topbar.location}
               </span>
               <span className="hidden lg:flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary" />
-                info@douras.com
+                {t.topbar.email}
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              {socials.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  aria-label={s.name}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-                >
-                  <s.icon className="h-3.5 w-3.5" />
-                </a>
-              ))}
+            <div className="flex items-center gap-3">
+              <LanguageToggle />
+              <div className="flex items-center gap-2">
+                {socials.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    aria-label={s.name}
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                  >
+                    <s.icon className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -91,7 +97,7 @@ export function Header() {
                   <Phone className="h-5 w-5 text-primary" />
                 </span>
                 <span className="leading-tight">
-                  <span className="block text-xs text-muted-foreground">Call Us</span>
+                  <span className="block text-xs text-muted-foreground">{t.nav.callUs}</span>
                   <span className="block text-base font-bold text-foreground">5023 2247</span>
                 </span>
               </a>
@@ -110,13 +116,13 @@ export function Header() {
                       {item.name}
                       <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
                     </button>
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                    <div className="absolute start-1/2 -translate-x-1/2 rtl:translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
                       <div className="min-w-52 rounded-2xl border bg-card shadow-xl p-2">
                         <a
                           href="#services"
                           className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary"
                         >
-                          All Services
+                          {t.nav.allServices}
                         </a>
                         {item.children.map((child) => (
                           <a
@@ -149,9 +155,9 @@ export function Header() {
               href="#contact"
               className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-5 lg:px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
             >
-              Make Appointment
+              {t.nav.makeAppointment}
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-foreground/20">
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
               </span>
             </a>
 
@@ -169,6 +175,10 @@ export function Header() {
           {/* Mobile Menu */}
           {mobileMenuOpen && (
             <div className="md:hidden border-t py-4">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-sm font-semibold text-muted-foreground">{t.common.language}</span>
+                <LanguageToggle />
+              </div>
               <div className="space-y-1">
                 {navigation.map((item) =>
                   item.children ? (
@@ -183,13 +193,13 @@ export function Header() {
                         <ChevronDown className={`h-5 w-5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
                       </button>
                       {servicesOpen && (
-                        <div className="ml-3 mt-1 space-y-1 border-l pl-3">
+                        <div className="ms-3 mt-1 space-y-1 border-s ps-3">
                           <a
                             href="#services"
                             className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                             onClick={() => setMobileMenuOpen(false)}
                           >
-                            All Services
+                            {t.nav.allServices}
                           </a>
                           {item.children.map((child) => (
                             <a
@@ -224,15 +234,15 @@ export function Header() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-5 py-3 text-sm font-semibold text-primary"
                 >
                   <Phone className="h-4 w-4" />
-                  Call: 5023 2247
+                  {t.nav.call}: 5023 2247
                 </a>
                 <a
                   href="#contact"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Make Appointment
-                  <ArrowUpRight className="h-4 w-4" />
+                  {t.nav.makeAppointment}
+                  <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
                 </a>
               </div>
             </div>
