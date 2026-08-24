@@ -1,27 +1,22 @@
-'use client'
-
 import { Phone, MessageCircle, Mail, MapPin } from 'lucide-react'
-import { useLanguage } from '@/lib/i18n/language-context'
 
 const services = [
-  'service.house',
-  'service.office',
-  'service.sofa',
-  'service.carpet',
-  'service.marble',
-  'service.manpower',
+  'House Cleaning',
+  'Office Cleaning',
+  'Sofa Cleaning',
+  'Carpet Cleaning',
+  'Marble Polishing',
+  'Manpower Supply',
 ]
 
 const quickLinks = [
-  { key: 'nav.services', href: '#services' },
-  { key: 'nav.pricing', href: '#pricing' },
-  { key: 'nav.faq', href: '/faq' },
-  { key: 'nav.contact', href: '#contact' },
+  { name: 'Services', href: '#services' },
+  { name: 'Pricing', href: '#pricing' },
+  { name: 'FAQ', href: '#faq' },
+  { name: 'Contact', href: '#contact' },
 ]
 
 export function Footer() {
-  const { t } = useLanguage()
-
   return (
     <footer className="relative bg-foreground text-background overflow-hidden">
       {/* Background image */}
@@ -45,7 +40,7 @@ export function Footer() {
               />
             </a>
             <p className="text-sm text-background/70 mb-6 leading-relaxed">
-              {t('footer.about')}
+              Professional cleaning and manpower services in Qatar. Trusted by 500+ homes and businesses.
             </p>
             <div className="flex gap-4">
               <a 
@@ -77,7 +72,7 @@ export function Footer() {
           {/* Services */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider mb-4">
-              {t('footer.servicesTitle')}
+              Services
             </h3>
             <ul className="space-y-3">
               {services.map((service) => (
@@ -86,7 +81,7 @@ export function Footer() {
                     href="#services" 
                     className="text-sm text-background/70 hover:text-background transition-colors"
                   >
-                    {t(service)}
+                    {service}
                   </a>
                 </li>
               ))}
@@ -96,16 +91,16 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider mb-4">
-              {t('footer.quickLinks')}
+              Quick Links
             </h3>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
-                <li key={link.key}>
+                <li key={link.name}>
                   <a 
                     href={link.href} 
                     className="text-sm text-background/70 hover:text-background transition-colors"
                   >
-                    {t(link.key)}
+                    {link.name}
                   </a>
                 </li>
               ))}
@@ -115,7 +110,7 @@ export function Footer() {
           {/* Contact Info */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider mb-4">
-              {t('footer.contactTitle')}
+              Contact Us
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
@@ -150,8 +145,8 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-primary mt-0.5" />
                 <div className="text-sm text-background/70">
-                  {t('footer.location')}<br />
-                  {t('footer.servingAll')}
+                  Doha, Qatar<br />
+                  Serving all areas
                 </div>
               </li>
             </ul>
@@ -162,11 +157,11 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t border-background/10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-sm text-background/60">
-              © {new Date().getFullYear()} Douras. {t('footer.rights')}
+              © {new Date().getFullYear()} Douras. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm text-background/60">
-              <a href="#" className="hover:text-background transition-colors">{t('footer.privacy')}</a>
-              <a href="#" className="hover:text-background transition-colors">{t('footer.terms')}</a>
+              <a href="#" className="hover:text-background transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-background transition-colors">Terms of Service</a>
             </div>
           </div>
         </div>

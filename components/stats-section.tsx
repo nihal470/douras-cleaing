@@ -1,16 +1,22 @@
-'use client'
-
-import { useLanguage } from '@/lib/i18n/language-context'
-
 const stats = [
-  { value: 'stats.1.value', label: 'stats.1.label', description: 'stats.1.desc' },
-  { value: 'stats.2.value', label: 'stats.2.label', description: 'stats.2.desc' },
-  { value: 'stats.3.value', label: 'stats.3.label', description: 'stats.3.desc' },
+  {
+    value: '98%',
+    label: 'Customer Satisfaction Rate',
+    description: 'Delivering consistent, high-quality cleaning that keeps every space fresh and comfortable.',
+  },
+  {
+    value: '4.9/5',
+    label: 'Average Customer Rating',
+    description: 'Trusted across Qatar for reliable, detail-focused cleaning with outstanding results every time.',
+  },
+  {
+    value: '10+',
+    label: 'Years of Work Experience',
+    description: 'Bringing years of expertise to provide professional, efficient, and high-standard cleaning services.',
+  },
 ]
 
 export function StatsSection() {
-  const { t } = useLanguage()
-
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -36,14 +42,14 @@ export function StatsSection() {
             {stats.map((stat, i) => (
               <div
                 key={stat.label}
-                className={`text-center px-4 ${i < stats.length - 1 ? 'md:border-e md:border-dashed md:border-primary/30' : ''}`}
+                className={`text-center px-4 ${i < stats.length - 1 ? 'md:border-r md:border-dashed md:border-primary/30' : ''}`}
               >
                 <div className="font-display text-5xl font-extrabold text-primary md:text-6xl">
-                  {t(stat.value)}
+                  {stat.value}
                 </div>
-                <div className="mt-3 text-lg font-bold text-foreground">{t(stat.label)}</div>
+                <div className="mt-3 text-lg font-bold text-foreground">{stat.label}</div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground max-w-xs mx-auto">
-                  {t(stat.description)}
+                  {stat.description}
                 </p>
               </div>
             ))}

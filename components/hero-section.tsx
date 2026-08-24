@@ -1,11 +1,8 @@
 'use client'
 
 import { MessageCircle, ArrowUpRight, ShieldCheck } from 'lucide-react'
-import { useLanguage } from '@/lib/i18n/language-context'
 
 export function HeroSection() {
-  const { t } = useLanguage()
-
   return (
     <section className="relative pt-16 md:pt-[124px]">
       <div className="relative mx-auto max-w-[1600px]">
@@ -31,25 +28,26 @@ export function HeroSection() {
             <div className="flex min-h-[560px] md:min-h-[640px] lg:min-h-[760px] flex-col justify-center max-w-2xl py-16">
               <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/20 px-4 py-2 text-sm font-semibold text-primary-foreground backdrop-blur-sm ring-1 ring-primary-foreground/20">
                 <ShieldCheck className="h-4 w-4" />
-                {t('hero.badge')}
+                Trusted by 500+ Homes in Qatar
               </span>
 
               <h1 className="mt-6 text-balance text-4xl font-extrabold leading-[1.05] text-primary-foreground sm:text-5xl lg:text-6xl">
-                {t('hero.title')}
+                Professional Care For Every Space
               </h1>
 
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-primary-foreground/85">
-                {t('hero.subtitle')}
+                Spend less time worrying about cleaning and more time enjoying a
+                spotless, healthy, and beautifully refreshed environment across Qatar.
               </p>
 
               <div className="mt-10 flex flex-col sm:flex-row gap-4">
                 <a
                   href="#services"
-                  className="group inline-flex items-center justify-between gap-3 rounded-full bg-accent ps-7 pe-2 py-2 text-base font-bold text-accent-foreground transition-transform hover:scale-[1.03]"
+                  className="group inline-flex items-center justify-between gap-3 rounded-full bg-accent pl-7 pr-2 py-2 text-base font-bold text-accent-foreground transition-transform hover:scale-[1.03]"
                 >
-                  {t('common.ourServices')}
+                  Our Services
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-card text-foreground">
-                    <ArrowUpRight className="h-5 w-5 rtl-flip transition-transform group-hover:rotate-45" />
+                    <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" />
                   </span>
                 </a>
                 <a
@@ -59,7 +57,7 @@ export function HeroSection() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary-foreground/40 px-7 py-3.5 text-base font-semibold text-primary-foreground backdrop-blur-sm transition-colors hover:bg-primary-foreground hover:text-foreground"
                 >
                   <MessageCircle className="h-5 w-5" />
-                  {t('common.whatsapp')}
+                  WhatsApp Us
                 </a>
               </div>
             </div>
@@ -74,7 +72,7 @@ export function HeroSection() {
               </defs>
               <text fill="white" fontSize="9" fontWeight="700" letterSpacing="2">
                 <textPath href="#circlePath" startOffset="0%">
-                  {`• ${t('hero.support24')} • ${t('hero.support24')}`}
+                  • SUPPORT 24H • SUPPORT 24H
                 </textPath>
               </text>
             </svg>
