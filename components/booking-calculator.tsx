@@ -272,9 +272,9 @@ Please confirm my booking. Thank you!`
                 <div>
                   <Label className="text-base font-semibold mb-3 flex items-center gap-2">
                     <Clock className="h-5 w-5 text-primary" />
-                    Duration (Hours)
-                    <span className="text-sm font-normal text-muted-foreground ml-2">
-                      Min. {minHours} hours{actualWorkers === 1 ? " (1 worker)" : ""}
+                    {t('calc.duration')}
+                    <span className="text-sm font-normal text-muted-foreground ms-2">
+                      {t('calc.minHours').replace('{min}', String(minHours))}{actualWorkers === 1 ? t('calc.oneWorker') : ""}
                     </span>
                   </Label>
                   <div className="flex flex-wrap gap-3 mt-3">
@@ -301,7 +301,7 @@ Please confirm my booking. Thank you!`
                 <div>
                   <Label className="text-base font-semibold mb-3 flex items-center gap-2">
                     <Sparkles className="h-5 w-5 text-primary" />
-                    Service Type
+                    {t('calc.serviceType')}
                   </Label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
                     {/* Without Material */}
@@ -317,7 +317,7 @@ Please confirm my booking. Thank you!`
                       }`}
                     >
                       {serviceType === "without" && (
-                        <div className="absolute top-3 right-3">
+                        <div className="absolute top-3 end-3">
                           <CheckCircle className="h-5 w-5 text-primary" />
                         </div>
                       )}
@@ -326,12 +326,12 @@ Please confirm my booking. Thank you!`
                           <Spray className="h-5 w-5 text-muted-foreground" />
                         </div>
                         <div>
-                          <h4 className="font-semibold text-foreground">Without Material</h4>
-                          <p className="text-sm text-muted-foreground">You provide supplies</p>
+                          <h4 className="font-semibold text-foreground">{t('calc.withoutMaterial')}</h4>
+                          <p className="text-sm text-muted-foreground">{t('calc.withoutMaterialDesc')}</p>
                         </div>
                       </div>
                       <div className="text-2xl font-bold text-primary mt-3">
-                        QR 25<span className="text-sm font-normal text-muted-foreground">/hr per worker</span>
+                        QR 25<span className="text-sm font-normal text-muted-foreground">{t('calc.perHour')}</span>
                       </div>
                     </button>
 
@@ -348,7 +348,7 @@ Please confirm my booking. Thank you!`
                       }`}
                     >
                       {serviceType === "with" && (
-                        <div className="absolute top-3 right-3">
+                        <div className="absolute top-3 end-3">
                           <CheckCircle className="h-5 w-5 text-primary" />
                         </div>
                       )}
@@ -357,12 +357,12 @@ Please confirm my booking. Thank you!`
                           <Package className="h-5 w-5 text-accent-foreground" />
                         </div>
                         <div>
-                          <h4 className="font-semibold text-foreground">With Material</h4>
-                          <p className="text-sm text-muted-foreground">We bring everything</p>
+                          <h4 className="font-semibold text-foreground">{t('calc.withMaterial')}</h4>
+                          <p className="text-sm text-muted-foreground">{t('calc.withMaterialDesc')}</p>
                         </div>
                       </div>
                       <div className="text-2xl font-bold text-primary mt-3">
-                        QR 35<span className="text-sm font-normal text-muted-foreground">/hr per worker</span>
+                        QR 35<span className="text-sm font-normal text-muted-foreground">{t('calc.perHour')}</span>
                       </div>
                     </button>
                   </div>
@@ -373,12 +373,12 @@ Please confirm my booking. Thank you!`
                   <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 rounded-xl p-6 border border-primary/20">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
-                        <p className="text-sm text-muted-foreground mb-1">Estimated Total</p>
+                        <p className="text-sm text-muted-foreground mb-1">{t('calc.estimatedTotal')}</p>
                         <p className="text-4xl font-bold text-primary">
                           QR {totalPrice}
                         </p>
                         <p className="text-sm text-muted-foreground mt-1">
-                          {actualWorkers} worker{actualWorkers > 1 ? "s" : ""} x {hours} hours x QR {rates[serviceType]}
+                          {actualWorkers} {actualWorkers > 1 ? t('calc.breakdownWorkers') : t('calc.breakdownWorker')} x {hours} {t('calc.breakdownHours')} x QR {rates[serviceType]}
                         </p>
                       </div>
                       <Button 
@@ -386,8 +386,8 @@ Please confirm my booking. Thank you!`
                         onClick={handleBookNow}
                         className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-14 text-lg"
                       >
-                        <MessageCircle className="mr-2 h-5 w-5" />
-                        Book Now
+                        <MessageCircle className="me-2 h-5 w-5" />
+                        {t('calc.bookNow')}
                       </Button>
                     </div>
                   </div>
@@ -400,8 +400,8 @@ Please confirm my booking. Thank you!`
                     onClick={handleGetPrice}
                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-14 text-lg"
                   >
-                    <Calculator className="mr-2 h-5 w-5" />
-                    Get Instant Price
+                    <Calculator className="me-2 h-5 w-5" />
+                    {t('calc.getInstantPrice')}
                   </Button>
                 )}
               </div>
@@ -415,24 +415,24 @@ Please confirm my booking. Thank you!`
                   onClick={() => setStep("calculate")}
                   className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1"
                 >
-                  ← Back to calculator
+                  <span className="rtl-flip">←</span> {t('calc.backToCalculator')}
                 </button>
 
                 {/* Booking Summary */}
                 <div className="bg-muted/50 rounded-xl p-4 border">
-                  <h4 className="font-semibold text-foreground mb-3">Booking Summary</h4>
+                  <h4 className="font-semibold text-foreground mb-3">{t('calc.bookingSummary')}</h4>
                   <div className="grid grid-cols-2 gap-3 text-sm">
                     <div className="flex items-center gap-2">
                       <Users className="h-4 w-4 text-primary" />
-                      <span>{actualWorkers} Worker{actualWorkers > 1 ? "s" : ""}</span>
+                      <span>{actualWorkers} {actualWorkers > 1 ? t('calc.summaryWorkersPlural') : t('calc.summaryWorkers')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <UserCircle className="h-4 w-4 text-primary" />
-                      <span>{workerGender === "male" ? "Male" : "Female"}</span>
+                      <span>{workerGender === "male" ? t('calc.male') : t('calc.female')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="h-4 w-4 text-primary" />
-                      <span>{hours} Hours</span>
+                      <span>{hours} {t('calc.breakdownHours')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       {serviceType === "with" ? (
@@ -440,10 +440,10 @@ Please confirm my booking. Thank you!`
                       ) : (
                         <Spray className="h-4 w-4 text-primary" />
                       )}
-                      <span>{serviceType === "with" ? "With" : "Without"} Material</span>
+                      <span>{serviceType === "with" ? t('calc.withMat') : t('calc.withoutMat')}</span>
                     </div>
                     <div className="flex items-center gap-2 font-semibold text-primary col-span-2">
-                      <span>Total: QR {totalPrice}</span>
+                      <span>{t('calc.total')}: QR {totalPrice}</span>
                     </div>
                   </div>
                 </div>
@@ -454,11 +454,11 @@ Please confirm my booking. Thank you!`
                     <div>
                       <Label htmlFor="name" className="flex items-center gap-2 mb-2">
                         <User className="h-4 w-4 text-primary" />
-                        Your Name <span className="text-destructive">*</span>
+                        {t('calc.yourName')} <span className="text-destructive">*</span>
                       </Label>
                       <Input
                         id="name"
-                        placeholder="Enter your name"
+                        placeholder={t('calc.enterName')}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
@@ -468,7 +468,7 @@ Please confirm my booking. Thank you!`
                     <div>
                       <Label htmlFor="mobile" className="flex items-center gap-2 mb-2">
                         <Phone className="h-4 w-4 text-primary" />
-                        Mobile Number <span className="text-destructive">*</span>
+                        {t('calc.mobileNumber')} <span className="text-destructive">*</span>
                       </Label>
                       <Input
                         id="mobile"
@@ -486,11 +486,11 @@ Please confirm my booking. Thank you!`
                     <div>
                       <Label htmlFor="location" className="flex items-center gap-2 mb-2">
                         <MapPin className="h-4 w-4 text-primary" />
-                        Location <span className="text-muted-foreground text-xs">(Optional)</span>
+                        {t('calc.locationLabel')} <span className="text-muted-foreground text-xs">{t('calc.optional')}</span>
                       </Label>
                       <Input
                         id="location"
-                        placeholder="Your area or address"
+                        placeholder={t('calc.locationPlaceholder')}
                         value={location}
                         onChange={(e) => setLocation(e.target.value)}
                         className="h-12"
@@ -499,7 +499,7 @@ Please confirm my booking. Thank you!`
                     <div>
                       <Label htmlFor="date" className="flex items-center gap-2 mb-2">
                         <Calendar className="h-4 w-4 text-primary" />
-                        Preferred Date <span className="text-muted-foreground text-xs">(Optional)</span>
+                        {t('calc.preferredDate')} <span className="text-muted-foreground text-xs">{t('calc.optional')}</span>
                       </Label>
                       <Input
                         id="date"
@@ -520,12 +520,12 @@ Please confirm my booking. Thank you!`
   disabled={!name || !mobile || isSubmitting}
   className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white h-14 text-lg"
 >
-  <MessageCircle className="mr-2 h-5 w-5" />
-  {isSubmitting ? "Saving..." : "Book via WhatsApp"}
+  <MessageCircle className="me-2 h-5 w-5" />
+  {isSubmitting ? t('calc.saving') : t('calc.bookViaWhatsApp')}
 </Button>
                   <div className="flex items-center gap-3">
                     <div className="h-px bg-border flex-1" />
-                    <span className="text-sm text-muted-foreground">or call us directly</span>
+                    <span className="text-sm text-muted-foreground">{t('calc.orCallDirectly')}</span>
                     <div className="h-px bg-border flex-1" />
                   </div>
                   <a 
@@ -533,7 +533,7 @@ Please confirm my booking. Thank you!`
                     className="flex items-center justify-center gap-2 w-full h-12 rounded-lg border-2 border-primary text-primary font-semibold hover:bg-primary/5 transition-colors"
                   >
                     <Phone className="h-5 w-5" />
-                    Call 5023 2247
+                    {t('calc.callNumber')}
                   </a>
                 </div>
 
@@ -543,19 +543,19 @@ Please confirm my booking. Thank you!`
                     <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-2">
                       <Shield className="h-5 w-5 text-primary" />
                     </div>
-                    <span className="text-xs text-muted-foreground">Verified Staff</span>
+                    <span className="text-xs text-muted-foreground">{t('calc.verifiedStaff')}</span>
                   </div>
                   <div className="flex flex-col items-center text-center">
                     <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-2">
                       <CheckCircle className="h-5 w-5 text-primary" />
                     </div>
-                    <span className="text-xs text-muted-foreground">Instant Confirm</span>
+                    <span className="text-xs text-muted-foreground">{t('calc.instantConfirm')}</span>
                   </div>
                   <div className="flex flex-col items-center text-center">
                     <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-2">
                       <ThumbsUp className="h-5 w-5 text-primary" />
                     </div>
-                    <span className="text-xs text-muted-foreground">100% Satisfaction</span>
+                    <span className="text-xs text-muted-foreground">{t('calc.satisfaction')}</span>
                   </div>
                 </div>
               </div>
@@ -570,8 +570,8 @@ Please confirm my booking. Thank you!`
               <Users className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <h4 className="font-semibold text-foreground">Trained Staff</h4>
-              <p className="text-sm text-muted-foreground">Professional and verified cleaning experts</p>
+              <h4 className="font-semibold text-foreground">{t('calc.trainedStaff')}</h4>
+              <p className="text-sm text-muted-foreground">{t('calc.trainedStaffDesc')}</p>
             </div>
           </div>
           <div className="bg-card rounded-xl p-5 border flex items-start gap-4">
@@ -579,8 +579,8 @@ Please confirm my booking. Thank you!`
               <Clock className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <h4 className="font-semibold text-foreground">Flexible Hours</h4>
-              <p className="text-sm text-muted-foreground">Book any time that suits your schedule</p>
+              <h4 className="font-semibold text-foreground">{t('calc.flexibleHours')}</h4>
+              <p className="text-sm text-muted-foreground">{t('calc.flexibleHoursDesc')}</p>
             </div>
           </div>
           <div className="bg-card rounded-xl p-5 border flex items-start gap-4">
@@ -588,8 +588,8 @@ Please confirm my booking. Thank you!`
               <Sparkles className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <h4 className="font-semibold text-foreground">Quality Guarantee</h4>
-              <p className="text-sm text-muted-foreground">Not satisfied? We&apos;ll make it right</p>
+              <h4 className="font-semibold text-foreground">{t('calc.qualityGuarantee')}</h4>
+              <p className="text-sm text-muted-foreground">{t('calc.qualityGuaranteeDesc')}</p>
             </div>
           </div>
         </div>
