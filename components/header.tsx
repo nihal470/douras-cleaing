@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, MapPin, Mail, Menu, X, ChevronDown, ArrowUpRight, Youtube, Linkedin, Facebook, Instagram } from 'lucide-react'
+import { LanguageToggle } from '@/components/language-toggle'
 
 const serviceLinks = [
   { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
@@ -60,7 +61,9 @@ export function Header() {
                 info@douras.com
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
+              <LanguageToggle />
+              <div className="flex items-center gap-2">
               {socials.map((s) => (
                 <a
                   key={s.name}
@@ -71,6 +74,7 @@ export function Header() {
                   <s.icon className="h-3.5 w-3.5" />
                 </a>
               ))}
+              </div>
             </div>
           </div>
         </div>
@@ -169,6 +173,9 @@ export function Header() {
           {/* Mobile Menu */}
           {mobileMenuOpen && (
             <div className="md:hidden border-t py-4">
+              <div className="mb-4 flex justify-center">
+                <LanguageToggle />
+              </div>
               <div className="space-y-1">
                 {navigation.map((item) =>
                   item.children ? (
