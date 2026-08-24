@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, MapPin, Mail, Menu, X, ChevronDown, ArrowUpRight, Youtube, Linkedin, Facebook, Instagram } from 'lucide-react'
 import { LanguageToggle } from '@/components/language-toggle'
+import { useLanguage } from '@/lib/language-context'
 
 const serviceLinks = [
   { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
@@ -23,6 +24,25 @@ const navigation = [
   { name: 'Contact', href: '#contact' },
 ]
 
+const menuTranslations: Record<string, string> = {
+  Home: 'الرئيسية',
+  Services: 'الخدمات',
+  Pricing: 'الأسعار',
+  FAQ: 'الأسئلة الشائعة',
+  Contact: 'اتصل بنا',
+  'All Services': 'جميع الخدمات',
+  'Sofa Cleaning': 'تنظيف الكنب',
+  'Car Seat Cleaning': 'تنظيف مقاعد السيارات',
+  'Chair Cleaning': 'تنظيف الكراسي',
+  'Residential Cleaning': 'تنظيف المنازل',
+  'Carpet Cleaning': 'تنظيف السجاد',
+  'Mattress Cleaning': 'تنظيف المراتب',
+  'Hospitality Cleaning': 'تنظيف المنشآت الفندقية',
+  'Make Appointment': 'احجز موعداً',
+  'Call Us': 'اتصل بنا',
+  'Toggle menu': 'فتح أو إغلاق القائمة',
+}
+
 const socials = [
   { name: 'YouTube', href: '#', icon: Youtube },
   { name: 'LinkedIn', href: '#', icon: Linkedin },
@@ -34,6 +54,8 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const pathname = usePathname()
+  const { isArabic } = useLanguage()
+  const menuLabel = (label: string) => isArabic ? menuTranslations[label] ?? label : label
 
   const servicePaths = serviceLinks.map((s) => s.href)
   const isServiceActive = servicePaths.includes(pathname)
@@ -111,7 +133,7 @@ export function Header() {
                       aria-current={isNavActive(item) ? 'page' : undefined}
                       className={`flex items-center gap-1 text-sm font-semibold transition-colors hover:text-primary ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                     >
-                      {item.name}
+                      {menuLabel(item.name)}
                       <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
                     </button>
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
@@ -120,7 +142,7 @@ export function Header() {
                           href="#services"
                           className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary"
                         >
-                          All Services
+                          {menuLabel('All Services')}
                         </a>
                         {item.children.map((child) => (
                           <a
@@ -129,7 +151,7 @@ export function Header() {
                             aria-current={pathname === child.href ? 'page' : undefined}
                             className={`block rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-muted hover:text-primary ${pathname === child.href ? 'bg-muted text-primary' : 'text-foreground'}`}
                           >
-                            {child.name}
+                            {menuLabel(child.name)}
                           </a>
                         ))}
                       </div>
@@ -142,7 +164,7 @@ export function Header() {
                     aria-current={isNavActive(item) ? 'page' : undefined}
                     className={`text-sm font-semibold transition-colors hover:text-primary ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                   >
-                    {item.name}
+                    {menuLabel(item.name)}
                   </a>
                 )
               )}
@@ -164,7 +186,7 @@ export function Header() {
               type="button"
               className="md:hidden inline-flex items-center justify-center rounded-lg p-2 text-foreground hover:bg-muted"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label={menuLabel('Toggle menu')}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -186,7 +208,7 @@ export function Header() {
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold hover:bg-muted ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                         onClick={() => setServicesOpen(!servicesOpen)}
                       >
-                        {item.name}
+                        {menuLabel(item.name)}
                         <ChevronDown className={`h-5 w-5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
                       </button>
                       {servicesOpen && (
@@ -196,7 +218,7 @@ export function Header() {
                             className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                             onClick={() => setMobileMenuOpen(false)}
                           >
-                            All Services
+                            {menuLabel('All Services')}
                           </a>
                           {item.children.map((child) => (
                             <a
@@ -206,7 +228,7 @@ export function Header() {
                               className={`block rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted hover:text-foreground ${pathname === child.href ? 'text-primary' : 'text-muted-foreground'}`}
                               onClick={() => setMobileMenuOpen(false)}
                             >
-                              {child.name}
+                              {menuLabel(child.name)}
                             </a>
                           ))}
                         </div>
@@ -220,7 +242,7 @@ export function Header() {
                       className={`block rounded-lg px-3 py-2.5 text-base font-semibold hover:bg-muted ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      {item.name}
+                      {menuLabel(item.name)}
                     </a>
                   )
                 )}
@@ -238,7 +260,8 @@ export function Header() {
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Make Appointment
+              {menuLabel('Make Appointment')}
+
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
