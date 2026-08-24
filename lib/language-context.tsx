@@ -119,6 +119,7 @@ type LanguageContextValue = {
   language: Language
   setLanguage: (language: Language) => void
   isArabic: boolean
+  t: (text: string) => string
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
@@ -127,11 +128,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>('en')
 
   useEffect(() => {
-    const saved = window.sessionStorage.getItem('douras-language') as Language | null
-    if (saved === 'en' || saved === 'ar') setLanguage(saved)
+    const cookieLanguage = document.cookie.match(/(?:^|; )douras-language=(en|ar)/)?.[1] as Language | undefined
+    const saved = window.localStorage.getItem('douras-language') as Language | null
+    const initial = cookieLanguage ?? saved
+    if (initial === 'en' || initial === 'ar') setLanguage(initial)
   }, [])
 
   useEffect(() => {
+    window.localStorage.setItem('douras-language', language)
+    document.cookie = `douras-language=${language}; Path=/; Max-Age=31536000; SameSite=Lax`
     window.sessionStorage.setItem('douras-language', language)
     const root = document.documentElement
     root.lang = language
@@ -182,6 +187,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       language,
       setLanguage,
       isArabic: language === 'ar',
+      t: (text: string) => language === 'ar' ? arabicTranslations[text] ?? text : text,
     }),
     [language],
   )

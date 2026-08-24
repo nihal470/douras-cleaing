@@ -154,6 +154,13 @@ h1, h2, h3, h4, h5 {
 
 html[dir='rtl'] body {
   text-align: right;
+  font-family: var(--font-arabic), var(--font-inter), sans-serif;
+}
+
+html[dir='rtl'] input,
+html[dir='rtl'] textarea,
+html[dir='rtl'] select {
+  text-align: right;
 }
 
 html[dir='rtl'] h1,
