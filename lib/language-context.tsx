@@ -127,6 +127,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>('en')
 
   useEffect(() => {
+    const saved = window.sessionStorage.getItem('douras-language') as Language | null
+    if (saved === 'en' || saved === 'ar') setLanguage(saved)
+  }, [])
+
+  useEffect(() => {
+    window.sessionStorage.setItem('douras-language', language)
     const root = document.documentElement
     root.lang = language
     root.dir = language === 'ar' ? 'rtl' : 'ltr'
