@@ -152,6 +152,31 @@ h1, h2, h3, h4, h5 {
   letter-spacing: -0.01em;
 }
 
+/* Arabic / RTL typography: use Cairo for native, polished Arabic */
+[dir='rtl'] body,
+html[lang='ar'] body {
+  font-family: var(--font-cairo), 'Cairo', sans-serif;
+}
+
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3,
+[dir='rtl'] h4,
+[dir='rtl'] h5,
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] h3,
+html[lang='ar'] h4,
+html[lang='ar'] h5 {
+  font-family: var(--font-cairo), 'Cairo', sans-serif;
+  letter-spacing: 0;
+}
+
+/* Flip directional arrow icons in RTL so they point the natural way */
+[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
+
 /* Genfresco-style section eyebrow pill */
 .eyebrow-pill {
   display: inline-flex;

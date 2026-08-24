@@ -3,23 +3,25 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, MapPin, Mail, Menu, X, ChevronDown, ArrowUpRight, Youtube, Linkedin, Facebook, Instagram } from 'lucide-react'
+import { useLanguage } from '@/lib/i18n/language-context'
+import { LanguageToggle } from '@/components/language-toggle'
 
 const serviceLinks = [
-  { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
-  { name: 'Car Seat Cleaning', href: '/car-seat-cleaning' },
-  { name: 'Chair Cleaning', href: '/chair-cleaning' },
-  { name: 'Residential Cleaning', href: '/residential-cleaning' },
-  { name: 'Carpet Cleaning', href: '/carpet-cleaning' },
-  { name: 'Mattress Cleaning', href: '/mattress-cleaning' },
-  { name: 'Hospitality Cleaning', href: '/hospitality-cleaning' },
+  { key: 'service.sofa', href: '/sofa-cleaning' },
+  { key: 'service.carSeat', href: '/car-seat-cleaning' },
+  { key: 'service.chair', href: '/chair-cleaning' },
+  { key: 'service.residential', href: '/residential-cleaning' },
+  { key: 'service.carpet', href: '/carpet-cleaning' },
+  { key: 'service.mattress', href: '/mattress-cleaning' },
+  { key: 'service.hospitality', href: '/hospitality-cleaning' },
 ]
 
 const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Services', href: '#services', children: serviceLinks },
-  { name: 'Pricing', href: '#pricing' },
-  { name: 'FAQ', href: '/faq' },
-  { name: 'Contact', href: '#contact' },
+  { key: 'nav.home', href: '/' },
+  { key: 'nav.services', href: '#services', children: serviceLinks },
+  { key: 'nav.pricing', href: '#pricing' },
+  { key: 'nav.faq', href: '/faq' },
+  { key: 'nav.contact', href: '#contact' },
 ]
 
 const socials = [
@@ -33,6 +35,7 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const pathname = usePathname()
+  const { t } = useLanguage()
 
   const servicePaths = serviceLinks.map((s) => s.href)
   const isServiceActive = servicePaths.includes(pathname)
@@ -53,24 +56,27 @@ export function Header() {
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-primary" />
-                Doha, Qatar — Doorstep Service
+                {t('topbar.location')}
               </span>
               <span className="hidden lg:flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary" />
                 info@douras.com
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              {socials.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  aria-label={s.name}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-                >
-                  <s.icon className="h-3.5 w-3.5" />
-                </a>
-              ))}
+            <div className="flex items-center gap-3">
+              <LanguageToggle />
+              <div className="flex items-center gap-2">
+                {socials.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    aria-label={s.name}
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-card text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                  >
+                    <s.icon className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -90,9 +96,9 @@ export function Header() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10">
                   <Phone className="h-5 w-5 text-primary" />
                 </span>
-                <span className="leading-tight">
-                  <span className="block text-xs text-muted-foreground">Call Us</span>
-                  <span className="block text-base font-bold text-foreground">5023 2247</span>
+                <span className="leading-tight text-start">
+                  <span className="block text-xs text-muted-foreground">{t('common.callUs')}</span>
+                  <span className="block text-base font-bold text-foreground" dir="ltr">5023 2247</span>
                 </span>
               </a>
             </div>
@@ -101,31 +107,31 @@ export function Header() {
             <div className="hidden md:flex md:items-center md:gap-7">
               {navigation.map((item) =>
                 item.children ? (
-                  <div key={item.name} className="relative group">
+                  <div key={item.key} className="relative group">
                     <button
                       type="button"
                       aria-current={isNavActive(item) ? 'page' : undefined}
                       className={`flex items-center gap-1 text-sm font-semibold transition-colors hover:text-primary ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                     >
-                      {item.name}
+                      {t(item.key)}
                       <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
                     </button>
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                    <div className="absolute start-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
                       <div className="min-w-52 rounded-2xl border bg-card shadow-xl p-2">
                         <a
                           href="#services"
                           className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary"
                         >
-                          All Services
+                          {t('common.allServices')}
                         </a>
                         {item.children.map((child) => (
                           <a
-                            key={child.name}
+                            key={child.key}
                             href={child.href}
                             aria-current={pathname === child.href ? 'page' : undefined}
                             className={`block rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-muted hover:text-primary ${pathname === child.href ? 'bg-muted text-primary' : 'text-foreground'}`}
                           >
-                            {child.name}
+                            {t(child.key)}
                           </a>
                         ))}
                       </div>
@@ -133,12 +139,12 @@ export function Header() {
                   </div>
                 ) : (
                   <a
-                    key={item.name}
+                    key={item.key}
                     href={item.href}
                     aria-current={isNavActive(item) ? 'page' : undefined}
                     className={`text-sm font-semibold transition-colors hover:text-primary ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                   >
-                    {item.name}
+                    {t(item.key)}
                   </a>
                 )
               )}
@@ -149,9 +155,9 @@ export function Header() {
               href="#contact"
               className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-5 lg:px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
             >
-              Make Appointment
+              {t('common.makeAppointment')}
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-foreground/20">
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 rtl-flip" />
               </span>
             </a>
 
@@ -169,37 +175,40 @@ export function Header() {
           {/* Mobile Menu */}
           {mobileMenuOpen && (
             <div className="md:hidden border-t py-4">
+              <div className="mb-4 flex justify-center">
+                <LanguageToggle />
+              </div>
               <div className="space-y-1">
                 {navigation.map((item) =>
                   item.children ? (
-                    <div key={item.name}>
+                    <div key={item.key}>
                       <button
                         type="button"
                         aria-current={isNavActive(item) ? 'page' : undefined}
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold hover:bg-muted ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                         onClick={() => setServicesOpen(!servicesOpen)}
                       >
-                        {item.name}
+                        {t(item.key)}
                         <ChevronDown className={`h-5 w-5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
                       </button>
                       {servicesOpen && (
-                        <div className="ml-3 mt-1 space-y-1 border-l pl-3">
+                        <div className="ms-3 mt-1 space-y-1 border-s ps-3">
                           <a
                             href="#services"
                             className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                             onClick={() => setMobileMenuOpen(false)}
                           >
-                            All Services
+                            {t('common.allServices')}
                           </a>
                           {item.children.map((child) => (
                             <a
-                              key={child.name}
+                              key={child.key}
                               href={child.href}
                               aria-current={pathname === child.href ? 'page' : undefined}
                               className={`block rounded-lg px-3 py-2 text-sm font-medium hover:bg-muted hover:text-foreground ${pathname === child.href ? 'text-primary' : 'text-muted-foreground'}`}
                               onClick={() => setMobileMenuOpen(false)}
                             >
-                              {child.name}
+                              {t(child.key)}
                             </a>
                           ))}
                         </div>
@@ -207,13 +216,13 @@ export function Header() {
                     </div>
                   ) : (
                     <a
-                      key={item.name}
+                      key={item.key}
                       href={item.href}
                       aria-current={isNavActive(item) ? 'page' : undefined}
                       className={`block rounded-lg px-3 py-2.5 text-base font-semibold hover:bg-muted ${isNavActive(item) ? 'text-primary' : 'text-foreground'}`}
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      {item.name}
+                      {t(item.key)}
                     </a>
                   )
                 )}
@@ -224,15 +233,15 @@ export function Header() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-5 py-3 text-sm font-semibold text-primary"
                 >
                   <Phone className="h-4 w-4" />
-                  Call: 5023 2247
+                  {t('common.callNow')}: 5023 2247
                 </a>
                 <a
                   href="#contact"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Make Appointment
-                  <ArrowUpRight className="h-4 w-4" />
+                  {t('common.makeAppointment')}
+                  <ArrowUpRight className="h-4 w-4 rtl-flip" />
                 </a>
               </div>
             </div>

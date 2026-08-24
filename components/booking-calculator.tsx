@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useLanguage } from "@/lib/i18n/language-context"
 import { 
   Users, 
   Clock, 
@@ -25,6 +26,7 @@ import {
 type BookingStep = "calculate" | "form"
 
 export function BookingCalculator() {
+  const { t } = useLanguage()
   const [step, setStep] = useState<BookingStep>("calculate")
   const [workers, setWorkers] = useState(2)
   const [customWorkers, setCustomWorkers] = useState("")
@@ -133,13 +135,13 @@ Please confirm my booking. Thank you!`
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
             <Calculator className="h-4 w-4" />
-            Smart Booking Calculator
+            {t('calc.eyebrow')}
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3 text-balance">
-            Get Your Instant Quote
+            {t('calc.title')}
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Calculate your cleaning cost in seconds. Book in 3 simple clicks.
+            {t('calc.subtitle')}
           </p>
         </div>
 
@@ -153,7 +155,7 @@ Please confirm my booking. Thank you!`
                 <div>
                   <Label className="text-base font-semibold mb-3 flex items-center gap-2">
                     <Users className="h-5 w-5 text-primary" />
-                    Number of Workers
+                    {t('calc.workers')}
                   </Label>
                   <div className="flex flex-wrap gap-3 mt-3">
                     {workerOptions.map((num) => (
@@ -180,10 +182,10 @@ Please confirm my booking. Thank you!`
                       </button>
                     ))}
                     <div className="flex items-center gap-2">
-                      <span className="text-muted-foreground">or</span>
+                      <span className="text-muted-foreground">{t('calc.or')}</span>
                       <Input
                         type="number"
-                        placeholder="Custom"
+                        placeholder={t('calc.custom')}
                         value={customWorkers}
                         onChange={(e) => {
                           const val = e.target.value
@@ -208,7 +210,7 @@ Please confirm my booking. Thank you!`
                 <div>
                   <Label className="text-base font-semibold mb-3 flex items-center gap-2">
                     <UserCircle className="h-5 w-5 text-primary" />
-                    Worker Preference
+                    {t('calc.workerPref')}
                   </Label>
                   <div className="grid grid-cols-2 gap-4 mt-3">
                     <button
@@ -234,7 +236,7 @@ Please confirm my booking. Thank you!`
                             <path d="M5.5 21v-2a7 7 0 0 1 13 0v2" />
                           </svg>
                         </div>
-                        <span className="font-semibold text-foreground">Male</span>
+                        <span className="font-semibold text-foreground">{t('calc.male')}</span>
                       </div>
                     </button>
                     <button
@@ -260,7 +262,7 @@ Please confirm my booking. Thank you!`
                             <path d="M5.5 21v-2a7 7 0 0 1 13 0v2" />
                           </svg>
                         </div>
-                        <span className="font-semibold text-foreground">Female</span>
+                        <span className="font-semibold text-foreground">{t('calc.female')}</span>
                       </div>
                     </button>
                   </div>
