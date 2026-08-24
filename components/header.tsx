@@ -3,23 +3,26 @@
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Phone, MapPin, Mail, Menu, X, ChevronDown, ArrowUpRight, Youtube, Linkedin, Facebook, Instagram } from 'lucide-react'
+import { useLanguage } from '@/lib/i18n/language-context'
+import { LanguageToggle } from '@/components/language-toggle'
+import type { TranslationKey } from '@/lib/i18n/translations'
 
-const serviceLinks = [
-  { name: 'Sofa Cleaning', href: '/sofa-cleaning' },
-  { name: 'Car Seat Cleaning', href: '/car-seat-cleaning' },
-  { name: 'Chair Cleaning', href: '/chair-cleaning' },
-  { name: 'Residential Cleaning', href: '/residential-cleaning' },
-  { name: 'Carpet Cleaning', href: '/carpet-cleaning' },
-  { name: 'Mattress Cleaning', href: '/mattress-cleaning' },
-  { name: 'Hospitality Cleaning', href: '/hospitality-cleaning' },
+const serviceLinks: { key: TranslationKey; href: string }[] = [
+  { key: 'service.sofa', href: '/sofa-cleaning' },
+  { key: 'service.carSeat', href: '/car-seat-cleaning' },
+  { key: 'service.chair', href: '/chair-cleaning' },
+  { key: 'service.residential', href: '/residential-cleaning' },
+  { key: 'service.carpet', href: '/carpet-cleaning' },
+  { key: 'service.mattress', href: '/mattress-cleaning' },
+  { key: 'service.hospitality', href: '/hospitality-cleaning' },
 ]
 
-const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Services', href: '#services', children: serviceLinks },
-  { name: 'Pricing', href: '#pricing' },
-  { name: 'FAQ', href: '/faq' },
-  { name: 'Contact', href: '#contact' },
+const navigation: { key: TranslationKey; href: string; children?: { key: TranslationKey; href: string }[] }[] = [
+  { key: 'nav.home', href: '/' },
+  { key: 'nav.services', href: '#services', children: serviceLinks },
+  { key: 'nav.pricing', href: '#pricing' },
+  { key: 'nav.faq', href: '/faq' },
+  { key: 'nav.contact', href: '#contact' },
 ]
 
 const socials = [
@@ -33,6 +36,7 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const pathname = usePathname()
+  const { t } = useLanguage()
 
   const servicePaths = serviceLinks.map((s) => s.href)
   const isServiceActive = servicePaths.includes(pathname)
