@@ -16,7 +16,11 @@ const arabicTranslations: Record<string, string> = {
   'Contact': 'اتصل بنا',
   'All Services': 'جميع الخدمات',
   'Make Appointment': 'احجز موعداً',
-  'Call: 5023 2247': 'اتصل: 5023 2247',
+  'Call: 5023 2247': 'اتصل: ٥٠٢٣ ٢٢٤٧',
+  '5023 2247': '٥٠٢٣ ٢٢٤٧',
+  '+974 5023 2247': '+٩٧٤ ٥٠٢٣ ٢٢٤٧',
+  'Call 5023 2247': 'اتصل ٥٠٢٣ ٢٢٤٧',
+  'Call 50232247': 'اتصل ٥٠٢٣٢٢٤٧',
   'Our Services': 'خدماتنا',
   'WhatsApp Us': 'تواصل عبر واتساب',
   'Spend less time worrying about cleaning and more time enjoying a spotless, healthy, and beautifully refreshed environment across Qatar.': 'اقضِ وقتاً أقل في القلق بشأن التنظيف ووقتاً أطول للاستمتاع ببيئة نظيفة وصحية ومنتعشة في جميع أنحاء قطر.',
@@ -143,7 +147,7 @@ const arabicTranslations: Record<string, string> = {
   'Reliable Service Quality': 'جودة خدمة موثوقة',
   'Safe & Hygienic Products': 'منتجات آمنة وصحية',
   '24/7 Support Available': 'دعم متاح على مدار الساعة',
-  'Call Us: 5023 2247': 'اتصل بنا: 5023 2247',
+  'Call Us: 5023 2247': 'اتصل بنا: ٥٠٢٣ ٢٢٤٧',
 
   // Process section
   'Book Your Cleaning Service': 'احجز خدمة التنظيف',
