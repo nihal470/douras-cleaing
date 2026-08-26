@@ -217,7 +217,40 @@ const arabicTranslations: Record<string, string> = {
   'month': 'شهرياً',
   'Douras. All rights reserved.': 'دوراس. جميع الحقوق محفوظة.',
   'Professional cleaning and manpower services in Qatar. Trusted by 500+ homes and businesses.': 'خدمات تنظيف وتوفير عمالة احترافية في قطر. موثوقة من أكثر من 500 منزل وشركة.',
-  'Serving all areas': 'نخدم جميع المناطق',
+
+  // Long paragraphs (rendered single-spaced)
+  'We provide consistent, high-quality cleaning services designed to keep your home and office fresh, healthy, and beautifully maintained every single day.':
+    'نقدم خدمات تنظيف متسقة وعالية الجودة مصممة للحفاظ على منزلك ومكتبك منعشاً وصحياً ومُعتنى به بشكل رائع كل يوم.',
+  'We help maintain a clean, fresh, and comfortable home with consistent, high-quality cleaning tailored to your space.':
+    'نساعدك في الحفاظ على منزل نظيف ومنعش ومريح من خلال تنظيف متسق وعالي الجودة مصمم خصيصاً لمساحتك.',
+  'Douras delivers reliable, high-quality cleaning services that keep your home and office fresh, hygienic, and perfectly maintained every single day across Qatar.':
+    'تقدّم دوراس خدمات تنظيف موثوقة وعالية الجودة تحافظ على منزلك ومكتبك منعشاً وصحياً ومُعتنى به تماماً كل يوم في جميع أنحاء قطر.',
+  'We deliver reliable, high-quality cleaning services that keep your home fresh, hygienic, and perfectly maintained every day.':
+    'نقدّم خدمات تنظيف موثوقة وعالية الجودة تحافظ على منزلك منعشاً وصحياً ومُعتنى به تماماً كل يوم.',
+  'Easily schedule your cleaning service at a time that fits your routine — quick, simple, and hassle-free.':
+    'جدوِل خدمة التنظيف بسهولة في الوقت الذي يناسب روتينك — سريع وبسيط وبلا عناء.',
+  'Our trained and verified professionals arrive on time and clean your space with meticulous attention to detail.':
+    'يصل المحترفون المدرَّبون والموثوقون في الوقت المحدد وينظّفون مساحتك بعناية فائقة بالتفاصيل.',
+  'Sit back and unwind while we keep your home fresh, clean, and perfectly cared for every single day.':
+    'استرخِ ودعنا نحافظ على منزلك منعشاً ونظيفاً ومُعتنى به تماماً كل يوم.',
+  'Choose the plan that fits your needs. All plans include trained, verified staff.':
+    'اختر الخطة التي تناسب احتياجاتك. جميع الخطط تشمل طاقماً مدرَّباً وموثوقاً.',
+  'We can create a customized cleaning schedule that fits your specific requirements.':
+    'يمكننا إنشاء جدول تنظيف مخصص يناسب متطلباتك المحددة.',
+  "Fill out the form and we'll contact you within 30 minutes. Or reach us directly via phone or WhatsApp.":
+    'املأ النموذج وسنتواصل معك خلال 30 دقيقة. أو تواصل معنا مباشرةً عبر الهاتف أو واتساب.',
+  'Serving all areas including The Pearl, West Bay, Al Dafna, Lusail, and more.':
+    'نخدم جميع المناطق بما في ذلك اللؤلؤة والخليج الغربي والدفنة ولوسيل والمزيد.',
+
+  // Testimonials (content-only text nodes, quotes are separate nodes)
+  'I had an excellent experience with Douras. The team was professional, thorough, and efficient. The cleaning was top-notch, and their attention to detail really stood out. Highly recommend!':
+    'كانت تجربتي مع دوراس ممتازة. كان الفريق محترفاً ودقيقاً وفعّالاً. كان التنظيف من الطراز الأول، وبرز اهتمامهم بالتفاصيل بشكل واضح. أنصح بهم بشدة!',
+  "I recently hired Douras, and I'm absolutely thrilled with the results. The team was not only efficient but also exceptionally thorough in every aspect of their work. Highly recommended!":
+    'استعنت مؤخراً بدوراس، وأنا سعيد للغاية بالنتائج. لم يكن الفريق فعّالاً فحسب، بل كان أيضاً دقيقاً بشكل استثنائي في كل جوانب عمله. أنصح بهم بشدة!',
+  'I am genuinely impressed with Douras cleaning services. Their professionalism and affordability stand out when compared to other options. Great value for money.':
+    'أنا معجب حقاً بخدمات تنظيف دوراس. تبرز احترافيتهم وأسعارهم المعقولة مقارنة بالخيارات الأخرى. قيمة رائعة مقابل المال.',
+  'The cleaning team did an excellent job. They are hardworking, efficient, and always ensure everything is spotless. Their attention to detail and professionalism are impressive.':
+    'قام فريق التنظيف بعمل ممتاز. إنهم مجتهدون وفعّالون ويحرصون دائماً على أن يكون كل شيء نظيفاً تماماً. اهتمامهم بالتفاصيل واحترافيتهم مثيران للإعجاب.',
 }
 
 type LanguageContextValue = {
