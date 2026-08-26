@@ -186,6 +186,17 @@ const arabicTranslations: Record<string, string> = {
 
   // Contact section
   'Book Your Service Now': 'احجز خدمتك الآن',
+  'Your Name *': 'اسمك *',
+  'Enter your full name': 'أدخل اسمك الكامل',
+  'Phone Number *': 'رقم الهاتف *',
+  'Enter your phone number': 'أدخل رقم هاتفك',
+  'Your area in Qatar': 'منطقتك في قطر',
+  'Service Type *': 'نوع الخدمة *',
+  'Select a service': 'اختر خدمة',
+  'Additional Details (Optional)': 'تفاصيل إضافية (اختياري)',
+  'Tell us more about your requirements...': 'أخبرنا المزيد عن متطلباتك...',
+  'Submitting...': 'جارٍ الإرسال...',
+  'Other': 'أخرى',
   'Submit Request': 'إرسال الطلب',
   'By submitting, you agree to be contacted via phone or WhatsApp.': 'بإرسالك الطلب، فإنك توافق على أن يتم التواصل معك عبر الهاتف أو واتساب.',
   'WhatsApp': 'واتساب',
