@@ -4,73 +4,138 @@ import { Footer } from '@/components/footer'
 import { StickyBottomBar } from '@/components/sticky-bottom-bar'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Douras Cleaning Services Qatar',
-  description: 'Read the DURAS app privacy policy, effective 24 December 2026.',
+  title: 'DURAS Privacy Policy | DURAS TRADING AND CONTRACTING',
+  description: 'Privacy Policy for the DURAS mobile app by DURAS TRADING AND CONTRACTING, on Android and iOS.',
 }
 
-const sections = [
+const dataCollected = [
+  ['Account details', 'Name, email address and phone number', 'Entered by you when you register or edit your profile', 'Create and manage your account, and contact you about your bookings'],
+  ['Login details', 'Password, and one-time codes (OTP)', 'Password entered by you. We send you the codes to verify your email or reset your password', 'Verify your identity and keep your account secure'],
+  ['Location and service addresses', 'GPS location and the addresses you save', 'From your device, with your permission, or entered by you', 'Find and save your service address, and send our team to the right place'],
+  ['Photos and videos', 'Profile photo, and photos or videos of a booked job', 'Added in the App, with permission to use the camera or photo library where needed', 'Show your profile, and understand and record the work for a booking'],
+  ['Booking details', 'Service, date, address and status of your bookings', 'Entered by you in the App, or created as we handle your booking', 'Provide the service and keep a record of it'],
+  ['Notification token', 'A device push token and Firebase installation ID', 'Generated on your device by Firebase Cloud Messaging', 'Send you push notifications, such as booking updates'],
+  ['Technical data', 'Device type, operating system version, app version and IP address', 'Sent automatically when the App connects to our servers or to Firebase', 'Keep the App working and secure'],
+]
+
+const policySections = [
   {
-    title: '1. Information we collect',
-    paragraphs: [
-      'When you use the DURAS app, we may collect information you provide directly, such as your name, phone number, email address, account details, booking information, service address, and messages sent to us.',
-      'We may also receive technical and usage information needed to operate and protect the app, such as device and browser details, diagnostic data, and interactions with app features.',
-    ],
+    title: '1. About this policy',
+    content: (
+      <>
+        <p>This Privacy Policy explains how DURAS TRADING AND CONTRACTING (&ldquo;Duras&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses, shares and protects personal data when you use the DURAS mobile application on Android and iOS (the &ldquo;App&rdquo;). Customers use the App to create an account, and to book and manage cleaning and related services from Duras.</p>
+        <p>Duras is based at Office No. 166, Building 299, Street 340, Zone 56, Qatar (Commercial Registration No. 48103). We are responsible for the personal data described here and handle it under Qatar&apos;s Personal Data Privacy Protection Law (Law No. 13 of 2016).</p>
+      </>
+    ),
   },
   {
-    title: '2. How we use information',
-    paragraphs: [
-      'We use information to create and manage accounts, respond to enquiries, arrange and provide cleaning services, communicate about bookings, improve the app, maintain security, and meet our legal obligations.',
-      'We may use your contact details for service-related communications. We will respect your choices about any optional promotional messages.',
-    ],
+    title: '2. Data we collect and why',
+    content: (
+      <>
+        <div className="my-5 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+            <thead className="bg-muted text-foreground">
+              <tr>
+                {['Data', 'Examples', 'How we collect it', 'Why we use it'].map((heading) => (
+                  <th key={heading} scope="col" className="border-b border-border px-4 py-3 font-semibold">{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {dataCollected.map(([data, examples, collection, use]) => (
+                <tr key={data} className="align-top even:bg-muted/40">
+                  {[data, examples, collection, use].map((value, index) => (
+                    <td key={index} className="border-b border-border px-4 py-3 leading-relaxed text-muted-foreground last:border-b-0">{value}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>We do not sell personal data, show third-party ads in the App, or track you across other companies&apos; apps and websites.</p>
+        <p>You can turn off any permission you have given the App in your device settings. The features that need it may then stop working.</p>
+      </>
+    ),
   },
   {
-    title: '3. Sharing and storage',
-    paragraphs: [
-      'We do not sell your personal information. We may share it with service providers who help us operate the app, manage bookings, provide customer support, or maintain our systems. They may use the information only to provide services to us and are expected to protect it.',
-      'We may also disclose information when required by law, to protect the rights and safety of users or our business, or as part of a business transfer. Information may be processed or stored in locations where we or our providers operate, subject to applicable safeguards.',
-    ],
+    title: '3. When we use your data',
+    content: <p>We use personal data to provide the App, to meet our legal obligations, to keep the App secure, and where you have given consent. If we want to use your data for a new purpose, we will tell you first and ask for consent where the law requires it.</p>,
   },
   {
-    title: '4. Data retention',
-    paragraphs: [
-      'We retain personal information for as long as needed to provide the app and services, maintain business and booking records, resolve disputes, and satisfy legal requirements. When information is no longer needed, we take reasonable steps to delete it or securely de-identify it.',
-    ],
+    title: '4. Who we share data with',
+    content: (
+      <>
+        <p>We share personal data only with:</p>
+        <ul>
+          <li><strong>Our service teams</strong>, who see the booking details, contact details, address and job photos they need to carry out your booking</li>
+          <li><strong>Google Firebase</strong>, which delivers push notifications. It receives your notification token, Firebase installation ID and basic device data. See the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase privacy information</a></li>
+          <li><strong>Location services on your device</strong>, provided by Google or Apple, which turn GPS coordinates into an address. If you choose to open an address in a maps app, that address or location is passed to the maps app, and its own privacy policy applies</li>
+          <li><strong>Hosting and technical providers</strong> that store data and run the App for us</li>
+          <li><strong>Authorities</strong>, when a law, court order or competent government body requires it</li>
+        </ul>
+        <p>We require any third party that receives your data from us to give it the same or equal protection as this policy.</p>
+      </>
+    ),
   },
   {
-    title: '5. Security',
-    paragraphs: [
-      'We use reasonable administrative, technical, and organizational safeguards designed to protect personal information. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.',
-    ],
+    title: '5. Where data is stored',
+    content: <p>Your data is stored on secure servers run by us or our hosting provider, which may be inside or outside Qatar. Google may process notification data in any country where it has data centres. When data is processed outside Qatar, we follow the requirements of Qatari law for that transfer.</p>,
   },
   {
-    title: '6. Your rights and choices',
-    paragraphs: [
-      'Depending on applicable law, you may request access to, correction of, or deletion of your personal information, or ask us to limit or object to certain processing. You can also contact us with questions about how your information is used. We may need to verify your identity before responding.',
-    ],
+    title: '6. How long we keep data',
+    content: <p>We keep your data while your account is active. After you ask us to delete your account, we delete your data within 30 days. We keep only the records that the law requires, such as invoices or tax records, for the period the law sets, and then delete them.</p>,
   },
   {
-    title: '7. Account deletion',
-    paragraphs: [
-      'You may request deletion of your account by contacting us at info@douras.com. We will process your request and delete or de-identify information associated with the account unless we must retain some information for legal, security, or legitimate business purposes.',
-    ],
+    title: '7. Security',
+    content: <p>We protect personal data with encrypted connections (HTTPS/TLS), protected passwords and access limited to authorised staff. No system is completely secure. If a data breach affects you, we will notify you and the authorities as the law requires.</p>,
   },
   {
-    title: '8. Children’s privacy',
-    paragraphs: [
-      'The app is not intended for children, and we do not knowingly collect personal information from children. If you believe a child has provided us with personal information, contact us so we can review and take appropriate action.',
-    ],
+    title: '8. Your rights',
+    content: (
+      <>
+        <p>You can ask us to:</p>
+        <ul>
+          <li>Give you access to your personal data, or a copy of it</li>
+          <li>Correct data that is wrong or incomplete</li>
+          <li>Delete your data</li>
+          <li>Stop using data where you withdraw your consent or object to how we use it</li>
+        </ul>
+        <p>To make a request, email <a href="mailto:Douras.co@gmail.com">Douras.co@gmail.com</a>. We may need to verify your identity first. We will reply within 30 days. If you are not satisfied with our answer, you can complain to the authority responsible for personal data privacy in Qatar.</p>
+      </>
+    ),
   },
   {
-    title: '9. Changes to this policy',
-    paragraphs: [
-      'We may update this policy from time to time. We will post the updated version on this page and revise its effective date. Your continued use of the app after an update means you have had the opportunity to review the revised policy.',
-    ],
+    title: '9. Deleting your account and data',
+    content: (
+      <>
+        <p>You can ask us to delete your account and its data at any time:</p>
+        <ul>
+          <li><strong>In the App:</strong> go to your profile page, tap &ldquo;Request Account Deletion &amp; Data Purge&rdquo; and confirm</li>
+          <li><strong>By email:</strong> write to <a href="mailto:Douras.co@gmail.com">Douras.co@gmail.com</a> with the subject &ldquo;Delete my account&rdquo;, and include the email address or phone number linked to your account. You do not need to have the App installed</li>
+        </ul>
+        <p>Within 30 days, we delete your account and the data linked to it, including your profile, saved addresses, photos and videos, except the records described in Section 6, and confirm to you when it is done.</p>
+      </>
+    ),
   },
   {
-    title: '10. Contact us',
-    paragraphs: [
-      'For privacy questions or requests, contact DURAS at info@douras.com or call +974 5023 2247. We are based in Doha, Qatar.',
-    ],
+    title: '10. Children',
+    content: <p>The App is not intended for children under 18, and we do not knowingly collect their data. If you believe a child has given us personal data, contact us and we will delete it.</p>,
+  },
+  {
+    title: '11. Changes to this policy',
+    content: <p>We may update this policy. We will post the new version on this page and change the effective date. We will tell you about significant changes in the App or by email.</p>,
+  },
+  {
+    title: '12. Contact us',
+    content: (
+      <ul>
+        <li><strong>Company:</strong> DURAS TRADING AND CONTRACTING</li>
+        <li><strong>Email:</strong> <a href="mailto:Douras.co@gmail.com">Douras.co@gmail.com</a></li>
+        <li><strong>Phone:</strong> <a href="tel:+97466843654">+974 6684 3654</a></li>
+        <li><strong>Website:</strong> <a href="https://www.douras.co" target="_blank" rel="noopener noreferrer">www.douras.co</a></li>
+        <li><strong>Address:</strong> Office No. 166, Building 299, Street 340, Zone 56, Qatar</li>
+      </ul>
+    ),
   },
 ]
 
@@ -81,22 +146,23 @@ export default function PrivacyPolicyPage() {
       <main className="min-h-screen px-4 pb-20 pt-24 md:px-6 md:pb-16 md:pt-32">
         <article className="mx-auto max-w-4xl">
           <header className="mb-10 border-b border-border pb-8 md:mb-12">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">DURAS App</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">DURAS TRADING AND CONTRACTING · DURAS app</p>
             <h1 className="text-balance text-4xl font-bold text-foreground md:text-5xl">Privacy Policy</h1>
-            <p className="mt-4 text-muted-foreground">Effective 24 December 2026</p>
+            <p className="mt-4 text-muted-foreground">Effective date: 24 December 2026</p>
           </header>
           <div className="space-y-8 md:space-y-10">
-            {sections.map((section) => (
-              <section key={section.title} aria-labelledby={section.title}>
-                <h2 id={section.title} className="mb-3 text-xl font-semibold text-foreground md:text-2xl">
-                  {section.title}
-                </h2>
-                <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
-                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {policySections.map(({ title, content }) => (
+              <section key={title} aria-labelledby={title}>
+                <h2 id={title} className="mb-3 border-b border-border pb-2 text-xl font-semibold text-foreground md:text-2xl">{title}</h2>
+                <div className="space-y-4 text-base leading-relaxed text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_ul]:space-y-2 [&_strong]:font-semibold [&_strong]:text-foreground">
+                  {content}
                 </div>
               </section>
             ))}
           </div>
+          <footer className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
+            © DURAS TRADING AND CONTRACTING. All rights reserved.
+          </footer>
         </article>
       </main>
       <Footer />
