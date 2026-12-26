@@ -160,7 +160,7 @@ export function Footer() {
               © {new Date().getFullYear()} Douras. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm text-background/60">
-              <a href="#" className="hover:text-background transition-colors">Privacy Policy</a>
+              <a href="/privacy-policy" className="hover:text-background transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-background transition-colors">Terms of Service</a>
             </div>
           </div>
